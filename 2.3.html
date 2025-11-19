@@ -1,0 +1,582 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>2.3 序列 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="23-序列"><a class="header" href="#23-序列">2.3 序列</a></h1>
+<blockquote>
+<p>來源：<a href="http://www-inst.eecs.berkeley.edu/~cs61a/sp12/book/objects.html#sequences">2.3   Sequences</a></p>
+</blockquote>
+<blockquote>
+<p>譯者：<a href="https://github.com/wizardforcel">飛龍</a></p>
+</blockquote>
+<blockquote>
+<p>協議：<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</blockquote>
+<p>序列是數據值的順序容器。不像偶對只有兩個元素，序列可以擁有任意（但是有限）個有序元素。</p>
+<p>序列在計算機科學中是強大而基本的抽象。例如，如果我們使用序列，我們就可以列出伯克利的每個學生，或者世界上的每所大學，或者每所大學中的每個學生。我們可以列出上過的每一門課，提交的每個作業，或者得到的每個成績。序列抽象讓數千個數據驅動的程序影響著我們每天的生活。</p>
+<p>序列不是特定的抽象數據類型，而是不同類型共有的一組行為。也就是說，它們是許多序列種類，但是都有一定的屬性。特別地，</p>
+<p>**長度。**序列擁有有限的長度。</p>
+<p>**元素選擇。**序列的每個元素都擁有相應的非負整數作為下標，它小於序列長度，以第一個元素的 0 開始。</p>
+<p>不像抽象數據類型，我們並沒有闡述如何構造序列。序列抽象是一組行為，它們並沒有完全指定類型（例如，使用構造器和選擇器），但是可以在多種類型中共享。序列提供了一個抽象層級，將特定程序如何操作序列類型的細節隱藏。</p>
+<p>這一節中，我們開發了一個特定的抽象數據類型，它可以實現序列抽象。我們之後介紹實現相同抽象的 Python 內建類型。</p>
+<h2 id="231-嵌套偶對"><a class="header" href="#231-嵌套偶對">2.3.1 嵌套偶對</a></h2>
+<p>對於有理數，我們使用二元組將兩個整數對象配對，之後展示了我們可以同樣通過函數來實現偶對。這種情況下，每個我們構造的偶對的元素都是整數。然而，就像表達式，元組可以嵌套。每個偶對的元素本身也可以是偶對，這個特性在實現偶對的任意一個方法，元組或調度函數中都有效。</p>
+<p>可視化偶對的一個標準方法 -- 這裡也就是偶對<code>(1,2)</code> -- 叫做盒子和指針記號。每個值，複合或原始，都描述為指向盒子的指針。原始值的盒子只包含那個值的表示。例如，數值的盒子只包含數字。偶對的盒子實際上是兩個盒子：左邊的部分（箭頭指向的）包含偶對的第一個元素，右邊的部分包含第二個。</p>
+<p><img src="img/pair.png" alt="" /></p>
+<p>嵌套元素的 Python 表達式：</p>
+<pre><code class="language-py">&gt;&gt;&gt; ((1, 2), (3, 4))
+((1, 2), (3, 4))
+</code></pre>
+<p>具有下面的結構：</p>
+<p><img src="img/nested_pairs.png" alt="" /></p>
+<p>使用元組作為其它元組元素的能力，提供了我們編程語言中的一個新的組合手段。我們將這種將元組以這種方式嵌套的能力叫做元組數據類型的封閉性。通常，如果組合結果自己可以使用相同的方式組合，組合數據值的方式就滿足封閉性。封閉性在任何組合手段中都是核心能力，因為它允許我們創建層次數據結構 -- 結構由多個部分組成，它們自己也由多個部分組成，以此類推。我們在第三章會探索一些層次結構。現在，我們考慮一個特定的重要結構。</p>
+<h2 id="232-遞歸列表"><a class="header" href="#232-遞歸列表">2.3.2 遞歸列表</a></h2>
+<p>我們可以使用嵌套偶對來構建任意長度的元素列表，它讓我們能夠實現抽象序列。下面的圖展示了四元素列表<code>1, 2, 3, 4</code>的遞歸表示：</p>
+<p><img src="img/sequence.png" alt="" /></p>
+<p>這個列表由一系列偶對錶示。每個偶對的第一個元素是列表中的元素，而第二個元素是用於表示列表其餘部分的偶對。最後一個偶對的第二個元素是<code>None</code>，它表明列表到末尾了。我們可以使用嵌套的元組字面值來構造這個結構：</p>
+<pre><code class="language-py">&gt;&gt;&gt; (1, (2, (3, (4, None))))
+(1, (2, (3, (4, None))))
+</code></pre>
+<p>這個嵌套的結構通常對應了一種非常實用的序列思考方式，我們在 Python 解釋器的執行規則中已經見過它了。一個非空序列可以劃分為：</p>
+<ul>
+<li>它的第一個元素，以及</li>
+<li>序列的其餘部分。</li>
+</ul>
+<p>序列的其餘部分本身就是一個（可能為空的）序列。我們將序列的這種看法叫做遞歸，因為序列包含其它序列作為第二個組成部分。</p>
+<p>由於我們的列表表示是遞歸的，我們在實現中叫它<code>rlist</code>，以便不會和 Python 內建的<code>list</code>類型混淆，我們會稍後在這一章介紹它。一個遞歸列表可以由第一個元素和列表的剩餘部分構造。<code>None</code>值表示空的遞歸列表。</p>
+<pre><code class="language-py">&gt;&gt;&gt; empty_rlist = None
+&gt;&gt;&gt; def make_rlist(first, rest):
+        """Make a recursive list from its first element and the rest."""
+        return (first, rest)
+&gt;&gt;&gt; def first(s):
+        """Return the first element of a recursive list s."""
+        return s[0]
+&gt;&gt;&gt; def rest(s):
+        """Return the rest of the elements of a recursive list s."""
+        return s[1]
+</code></pre>
+<p>這兩個選擇器和一個構造器，以及一個常量共同實現了抽象數據類型的遞歸列表。遞歸列表唯一的行為條件是，就像偶對那樣，它的構造器和選擇器是相反的函數。</p>
+<ul>
+<li>如果一個遞歸列表<code>s</code>由元素<code>f</code>和列表<code>r</code>構造，那麼<code>first(s)</code>返回<code>f</code>，並且<code>rest(s)</code>返回<code>r</code>。</li>
+</ul>
+<p>我們可以使用構造器和選擇器來操作遞歸列表。</p>
+<pre><code class="language-py">&gt;&gt;&gt; counts = make_rlist(1, make_rlist(2, make_rlist(3, make_rlist(4, empty_rlist))))
+&gt;&gt;&gt; first(counts)
+1
+&gt;&gt;&gt; rest(counts)
+(2, (3, (4, None)))
+</code></pre>
+<p>遞歸列表可以按序儲存元素序列，但是它還沒有實現序列的抽象。使用我們已經定義的數據類型抽象，我們就可以實現描述兩個序列的行為：長度和元素選擇。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def len_rlist(s):
+        """Return the length of recursive list s."""
+        length = 0
+        while s != empty_rlist:
+            s, length = rest(s), length + 1
+        return length
+&gt;&gt;&gt; def getitem_rlist(s, i):
+        """Return the element at index i of recursive list s."""
+        while i &gt; 0:
+            s, i = rest(s), i - 1
+        return first(s)
+</code></pre>
+<p>現在，我們可以將遞歸列表用作序列了：</p>
+<pre><code class="language-py">&gt;&gt;&gt; len_rlist(counts)
+4
+&gt;&gt;&gt; getitem_rlist(counts, 1)  # The second item has index 1
+2
+</code></pre>
+<p>兩個實現都是可迭代的。它們隔離了嵌套偶對的每個層級，直到列表的末尾（在<code>len_rlist</code>中），或者到達了想要的元素（在<code>getitem_rlist</code>中）。</p>
+<p>下面的一系列環境圖示展示了迭代過程，<code>getitem_rlist</code>通過它找到了遞歸列表中下標<code>1</code>中的元素<code>2</code>。</p>
+<p><img src="img/getitem_rlist_0.png" alt="" /></p>
+<p><code>while</code>頭部中的表達式求值為真，這會導致<code>while</code>語句組中的賦值語句被執行：</p>
+<p><img src="img/getitem_rlist_1.png" alt="" /></p>
+<p>這裡，局部名稱<code>s</code>現在指向以原列表第二個元素開始的子列表。現在，<code>while</code>頭中的表達式求值為假，於是 Python 會求出<code>getitem_rlist</code>最後一行中返回語句中的表達式。</p>
+<p><img src="img/getitem_rlist_2.png" alt="" /></p>
+<p>最後的環境圖示展示了調用<code>first</code>的局部幀，它包含綁定到相同子列表的<code>s</code>。<code>first</code>函數挑選出值<code>2</code>並返回了它，完成了<code>getitem_rlist</code>的調用。</p>
+<p>這個例子演示了遞歸列表計算的常見模式，其中迭代的每一步都操作原列表的一個逐漸變短的後綴。尋找遞歸列表的長度和元素的漸進式處理過程需要一些時間來計算。（第三章中，我們會學會描述這種函數的計算時間。）Python 的內建序列類型以不同方式實現，它對於計算序列長度和獲取元素並不具有大量的計算開銷。</p>
+<h2 id="232-元組-ii"><a class="header" href="#232-元組-ii">2.3.2 元組 II</a></h2>
+<p>實際上，我們引入用於形成原始偶對的<code>tuple</code>類型本身就是完整的序列類型。元組比起我們以函數式實現的偶對抽象數據結構，本質上提供了更多功能。</p>
+<p>元組具有任意的長度，並且也擁有序列抽象的兩個基本行為：長度和元素選擇。下面的<code>digits</code>是一個四元素元組。</p>
+<pre><code class="language-py">&gt;&gt;&gt; digits = (1, 8, 2, 8)
+&gt;&gt;&gt; len(digits)
+4
+&gt;&gt;&gt; digits[3]
+8
+</code></pre>
+<p>此外，元素可以彼此相加以及與整數相乘。對於元組，加法和乘法操作並不對元素相加或相乘，而是組合和重複元組本身。也就是說，<code>operator</code>模塊中的<code>add</code>函數（以及<code>+</code>運算符）返回兩個被加參數連接成的新元組。<code>operator</code>模塊中的<code>mul</code>函數（以及<code>*</code>運算符）接受整數<code>k</code>和元組，並返回含有元組參數<code>k</code>個副本的新元組。</p>
+<pre><code class="language-py">&gt;&gt;&gt; (2, 7) + digits * 2
+(2, 7, 1, 8, 2, 8, 1, 8, 2, 8)
+</code></pre>
+<p>**映射。**將一個元組變換為另一個元組的強大手段是在每個元素上調用函數，並收集結果。這一計算的常用形式叫做在序列上映射函數，對應內建函數<code>map</code>。<code>map</code>的結果是一個本身不是序列的對象，但是可以通過調用<code>tuple</code>來轉換為序列。它是元組的構造器。</p>
+<pre><code class="language-py">&gt;&gt;&gt; alternates = (-1, 2, -3, 4, -5)
+&gt;&gt;&gt; tuple(map(abs, alternates))
+(1, 2, 3, 4, 5)
+</code></pre>
+<p><code>map</code>函數非常重要，因為它依賴於序列抽象：我們不需要關心底層元組的結構，只需要能夠獨立訪問每個元素，以便將它作為參數傳入用於映射的函數中（這裡是<code>abs</code>）。</p>
+<h2 id="234-序列迭代"><a class="header" href="#234-序列迭代">2.3.4 序列迭代</a></h2>
+<p>映射本身就是通用計算模式的一個實例：在序列中迭代所有元素。為了在序列上映射函數，我們不僅僅需要選擇特定的元素，還要依次選擇每個元素。這個模式非常普遍，Python 擁有額外的控制語句來處理序列數據：<code>for</code>語句。</p>
+<p>考慮一個問題，計算一個值在序列中出現了多少次。我們可以使用<code>while</code>循環實現一個函數來計算這個數量。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def count(s, value):
+        """Count the number of occurrences of value in sequence s."""
+        total, index = 0, 0
+        while index &lt; len(s):
+            if s[index] == value:
+                total = total + 1
+            index = index + 1
+        return total
+&gt;&gt;&gt; count(digits, 8)
+2
+</code></pre>
+<p>Python <code>for</code>語句可以通過直接迭代元素值來簡化這個函數體，完全不需要引入<code>index</code>。例如（原文是<code>For example</code>，為雙關語），我們可以寫成：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def count(s, value):
+        """Count the number of occurrences of value in sequence s."""
+        total = 0
+        for elem in s:
+            if elem == value:
+                total = total + 1
+        return total
+&gt;&gt;&gt; count(digits, 8)
+2
+</code></pre>
+<p><code>for</code>語句按照以下過程來執行：</p>
+<ol>
+<li>求出頭部表達式<code>&lt;expression&gt;</code>，它必須產生一個可迭代的值。</li>
+<li>對於序列中的每個元素值，按順序：
+<ol>
+<li>在局部環境中將變量名<code>&lt;name&gt;</code>綁定到這個值上。</li>
+<li>執行語句組<code>&lt;suite&gt;</code>。</li>
+</ol>
+</li>
+</ol>
+<p>步驟 1 引用了可迭代的值。序列是可迭代的，它們的元素可看做迭代的順序。Python 的確擁有其他可迭代類型，但是我們現在只關注序列。術語“可迭代對象”的一般定義會在第四章的迭代器一節中出現。</p>
+<p>這個求值過程的一個重要結果是，在<code>for</code>語句執行完畢之後，<code>&lt;name&gt;</code>會綁定到序列的最後一個元素上。這個<code>for</code>循環引入了另一種方式，其中局部環境可以由語句來更新。</p>
+<p>**序列解構。**程序中的一個常見模式是，序列的元素本身就是序列，但是具有固定的長度。<code>for</code>語句可在頭部中包含多個名稱，將每個元素序列“解構”為各個元素。例如，我們擁有一個偶對（也就是二元組）的序列：</p>
+<pre><code class="language-py">&gt;&gt;&gt; pairs = ((1, 2), (2, 2), (2, 3), (4, 4))
+</code></pre>
+<p>下面的<code>for</code>語句的頭部帶有兩個名詞，會將每個名稱<code>x</code>和<code>y</code>分別綁定到每個偶對的第一個和第二個元素上。</p>
+<pre><code class="language-py">&gt;&gt;&gt; for x, y in pairs:
+        if x == y:
+            same_count = same_count + 1
+&gt;&gt;&gt; same_count
+2
+</code></pre>
+<p>這個綁定多個名稱到定長序列中多個值的模式，叫做序列解構。它的模式和我們在賦值語句中看到的，將多個名稱綁定到多個值的模式相同。</p>
+<p><strong>範圍。</strong><code>range</code>是另一種 Python 的內建序列類型，它表示一個整數範圍。範圍可以使用<code>range</code>函數來創建，它接受兩個整數參數：所得範圍的第一個數值和最後一個數值加一。</p>
+<pre><code class="language-py">&gt;&gt;&gt; range(1, 10)  # Includes 1, but not 10
+range(1, 10)
+</code></pre>
+<p>在範圍上調用<code>tuple</code>構造器會創建與範圍具有相同元素的元組，使元素易於查看。</p>
+<pre><code class="language-py">&gt;&gt;&gt; tuple(range(5, 8))
+(5, 6, 7)
+</code></pre>
+<p>如果只提供了一個元素，它會解釋為最後一個數值加一，範圍開始於 0。</p>
+<pre><code class="language-py">&gt;&gt;&gt; total = 0
+&gt;&gt;&gt; for k in range(5, 8):
+        total = total + k
+&gt;&gt;&gt; total
+18
+</code></pre>
+<p>常見的慣例是將單下劃線字符用於<code>for</code>頭部，如果這個名稱在語句組中不會使用。</p>
+<pre><code class="language-py">&gt;&gt;&gt; for _ in range(3):
+        print('Go Bears!')
+
+Go Bears!
+Go Bears!
+Go Bears!
+</code></pre>
+<p>要注意對解釋器來說，下劃線只是另一個名稱，但是在程序員中具有固定含義，它表明這個名稱不應出現在任何表達式中。</p>
+<h2 id="235-序列抽象"><a class="header" href="#235-序列抽象">2.3.5 序列抽象</a></h2>
+<p>我們已經介紹了兩種原生數據類型，它們實現了序列抽象：元組和範圍。兩個都滿足這一章開始時的條件：長度和元素選擇。Python 還包含了兩種序列類型的行為，它們擴展了序列抽象。</p>
+<p>**成員性。**可以測試一個值在序列中的成員性。Python 擁有兩個操作符<code>in</code>和<code>not in</code>，取決於元素是否在序列中出現而求值為<code>True</code>和<code>False</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; digits
+(1, 8, 2, 8)
+&gt;&gt;&gt; 2 in digits
+True
+&gt;&gt;&gt; 1828 not in digits
+True
+</code></pre>
+<p>所有序列都有叫做<code>index</code>和<code>count</code>的方法，它會返回序列中某個值的下標（或者數量）。</p>
+<p>**切片。**序列包含其中的子序列。我們在開發我們的嵌套偶對實現時觀察到了這一點，它將序列切分為它的第一個元素和其餘部分。序列的切片是原序列的任何部分，由一對整數指定。就像<code>range</code>構造器那樣，第一個整數表示切片的起始下標，第二個表示結束下標加一。</p>
+<p>Python 中，序列切片的表示類似於元素選擇，使用方括號。冒號分割了起始和結束下標。任何邊界上的省略都被當作極限值：起始下標為 0，結束下標是序列長度。</p>
+<pre><code class="language-py">&gt;&gt;&gt; digits[0:2]
+(1, 8)
+&gt;&gt;&gt; digits[1:]
+(8, 2, 8)
+</code></pre>
+<p>Python 序列抽象的這些額外行為的枚舉，給我們了一個機會來反思數據抽象通常由什麼構成。抽象的豐富性（也就是說它包含行為的多少）非常重要。對於使用抽象的用戶，額外的行為很有幫助，另一方面，滿足新類型抽象的豐富需求是個挑戰。為了確保我們的遞歸列表實現支持這些額外的行為，需要一些工作量。另一個抽象豐富性的負面結果是，它們需要用戶長時間學習。</p>
+<p>序列擁有豐富的抽象，因為它們在計算中無處不在，所以學習一些複雜的行為是合理的。通常，多數用戶定義的抽象應該儘可能簡單。</p>
+<p>**擴展閱讀。**切片符號接受很多特殊情況，例如負的起始值，結束值和步長。Dive Into Python 3 中有一節叫做<a href="http://diveintopython3.ep.io/native-datatypes.html#slicinglists">列表切片</a>，完整描述了它。這一章中，我們只會用到上面描述的基本特性。</p>
+<h2 id="236-字符串"><a class="header" href="#236-字符串">2.3.6 字符串</a></h2>
+<p>文本值可能比數值對計算機科學來說更基本。作為一個例子，Python 程序以文本編寫和儲存。Python 中原生的文本數據類型叫做字符串，相應的構造器是<code>str</code>。</p>
+<p>關於字符串在 Python 中如何表示和操作有許多細節。字符串是豐富抽象的另一個示例，程序員需要滿足一些實質性要求來掌握。這一節是字符串基本行為的摘要。</p>
+<p>字符串字面值可以表達任意文本，被單引號或者雙引號包圍。</p>
+<pre><code class="language-py">&gt;&gt;&gt; 'I am string!'
+'I am string!'
+&gt;&gt;&gt; "I've got an apostrophe"
+"I've got an apostrophe"
+&gt;&gt;&gt; '您好'
+'您好'
+</code></pre>
+<p>我們已經在代碼中見過字符串了，在<code>print</code>的調用中作為文檔字符串，以及在<code>assert</code>語句中作為錯誤信息。</p>
+<p>字符串滿足兩個基本的序列條件，我們在這一節開始介紹過它們：它們擁有長度並且支持元素選擇。</p>
+<pre><code class="language-py">&gt;&gt;&gt; city = 'Berkeley'
+&gt;&gt;&gt; len(city)
+8
+&gt;&gt;&gt; city[3]
+'k'
+</code></pre>
+<p>字符串的元素本身就是包含單一字符的字符串。字符是字母表中的任意單一字符，標點符號，或者其它符號。不像許多其它編程語言那樣，Python 沒有單獨的字符類型，任何文本都是字符串，表示單一字符的字符串長度為 1、</p>
+<p>就像元組，字符串可以通過加法和乘法來組合：</p>
+<pre><code class="language-py">&gt;&gt;&gt; city = 'Berkeley'
+&gt;&gt;&gt; len(city)
+8
+&gt;&gt;&gt; city[3]
+'k'
+</code></pre>
+<p>字符串的行為不同於 Python 中其它序列類型。字符串抽象沒有實現我們為元組和範圍描述的完整序列抽象。特別地，字符串上實現了成員性運算符<code>in</code>，但是與序列上的實現具有完全不同的行為。它匹配子字符串而不是元素。</p>
+<pre><code class="language-py">&gt;&gt;&gt; 'here' in "Where's Waldo?"
+True
+</code></pre>
+<p>與之相似，字符串上的<code>count</code>和<code>index</code>方法接受子串作為參數，而不是單一字符。<code>count</code>的行為有細微差別，它統計字符串中非重疊字串的出現次數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; 'Mississippi'.count('i')
+4
+&gt;&gt;&gt; 'Mississippi'.count('issi')
+1
+</code></pre>
+<p>**多行文本。**字符串並不限制於單行文本，三個引號分隔的字符串字面值可以跨越多行。我們已經在文檔字符串中使用了三個引號。</p>
+<pre><code class="language-py">&gt;&gt;&gt; """The Zen of Python
+claims, Readability counts.
+Read more: import this."""
+'The Zen of Python\nclaims, "Readability counts."\nRead more: import this.'
+</code></pre>
+<p>在上面的打印結果中，<code>\n</code>（叫做“反斜槓加 n”）是表示新行的單一元素。雖然它表示為兩個字符（反斜槓和 n）。它在長度和元素選擇上被認為是單個字符。</p>
+<p>**字符串強制。**字符串可以從 Python 的任何對象通過以某個對象值作為參數調用<code>str</code>構造函數來創建，這個字符串的特性對於從多種類型的對象中構造描述性字符串非常實用。</p>
+<pre><code class="language-py">&gt;&gt;&gt; str(2) + ' is an element of ' + str(digits)
+'2 is an element of (1, 8, 2, 8)'
+</code></pre>
+<p><code>str</code>函數可以以任何類型的參數調用，並返回合適的值，這個機制是後面的泛用函數的主題。</p>
+<p>**方法。**字符串在 Python 中的行為非常具有生產力，因為大量的方法都返回字符串的變體或者搜索其內容。一部分這些方法由下面的示例介紹。</p>
+<pre><code class="language-py">&gt;&gt;&gt; '1234'.isnumeric()
+True
+&gt;&gt;&gt; 'rOBERT dE nIRO'.swapcase()
+'Robert De Niro'
+&gt;&gt;&gt; 'snakeyes'.upper().endswith('YES')
+True
+</code></pre>
+<p>**擴展閱讀。**計算機中的文本編碼是個複雜的話題。這一章中，我們會移走字符串如何表示的細節，但是，對許多應用來說，字符串如何由計算機編碼的特定細節是必要的知識。<a href="http://diveintopython3.ep.io/strings.html">Dive Into Python 3 的 4.1 ~ 4.3 節</a>提供了字符編碼和 Unicode 的描述。</p>
+<h2 id="237-接口約定"><a class="header" href="#237-接口約定">2.3.7 接口約定</a></h2>
+<p>在複合數據的處理中，我們強調了數據抽象如何讓我們設計程序而不陷入數據表示的細節，以及抽象如何為我們保留靈活性來嘗試備用表示。這一節中，我們引入了另一種強大的設計原則來處理數據結構 -- 接口約定的用法。</p>
+<p>接口約定使在許多組件模塊中共享的數據格式，它可以混合和匹配來展示數據。例如，如果我們擁有多個函數，它們全部接受序列作為參數並且返回序列值，我們就可以把它們每一個用於上一個的輸出上，並選擇任意一種順序。這樣，我們就可以通過將函數鏈接成流水線，來創建一個複雜的過程，每個函數都是簡單而專一的。</p>
+<p>這一節有兩個目的，來介紹以接口約定組織程序的概念，以及展示模塊化序列處理的示例。</p>
+<p>考慮下面兩個問題，它們首次出現，並且只和序列的使用相關。</p>
+<ol>
+<li>對前<code>n</code>個斐波那契數中的偶數求和。</li>
+<li>列出一個名稱中的所有縮寫字母，它包含每個大寫單詞的首字母。</li>
+</ol>
+<p>這些問題是有關係的，因為它們可以解構為簡單的操作，它們接受序列作為輸入，併產出序列作為輸出。而且，這些操作是序列上的計算的一般方法的實例。讓我們思考第一個問題，它可以解構為下面的步驟：</p>
+<pre><code> enumerate     map    filter  accumulate
+-----------    ---    ------  ----------
+naturals(n)    fib    iseven     sum
+</code></pre>
+<p>下面的<code>fib</code>函數計算了斐波那契數（現在使用了<code>for</code>語句更新了第一章中的定義）。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def fib(k):
+        """Compute the kth Fibonacci number."""
+        prev, curr = 1, 0  # curr is the first Fibonacci number.
+        for _ in range(k - 1):
+             prev, curr = curr, prev + curr
+        return curr
+</code></pre>
+<p>謂詞<code>iseven</code>可以使用整數取餘運算符<code>%</code>來定義。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def iseven(n):
+        return n % 2 == 0
+</code></pre>
+<p><code>map</code>和<code>filter</code>函數是序列操作，我們已經見過了<code>map</code>，它在序列中的每個元素上調用函數並且收集結果。<code>filter</code>函數接受序列，並且返回序列中謂詞為真的元素。兩個函數都返回間接對象，<code>map</code>和<code>filter</code>對象，它們是可以轉換為元組或求和的可迭代對象。</p>
+<pre><code class="language-py">&gt;&gt;&gt; nums = (5, 6, -7, -8, 9)
+&gt;&gt;&gt; tuple(filter(iseven, nums))
+(6, -8)
+&gt;&gt;&gt; sum(map(abs, nums))
+35
+</code></pre>
+<p>現在我們可以實現<code>even_fib</code>，第一個問題的解，使用<code>map</code>、<code>filter</code>和<code>sum</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def sum_even_fibs(n):
+        """Sum the first n even Fibonacci numbers."""
+        return sum(filter(iseven, map(fib, range(1, n+1))))
+&gt;&gt;&gt; sum_even_fibs(20)
+3382
+</code></pre>
+<p>現在，讓我們思考第二個問題。它可以解構為序列操作的流水線，包含<code>map</code>和<code>filter</code>。</p>
+<pre><code>enumerate  filter   map   accumulate
+---------  ------  -----  ----------
+  words    iscap   first    tuple
+</code></pre>
+<p>字符串中的單詞可以通過字符串對象上的<code>split</code>方法來枚舉，默認以空格分割。</p>
+<pre><code class="language-py">&gt;&gt;&gt; tuple('Spaces between words'.split())
+('Spaces', 'between', 'words')
+</code></pre>
+<p>單詞的第一個字母可以使用選擇運算符來獲取，確定一個單詞是否大寫的謂詞可以使用內建謂詞<code>isupper</code>定義。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def first(s):
+        return s[0]
+&gt;&gt;&gt; def iscap(s):
+        return len(s) &gt; 0 and s[0].isupper()
+</code></pre>
+<p>這裡，我們的縮寫函數可以使用<code>map</code>和<code>filter</code>定義。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def acronym(name):
+        """Return a tuple of the letters that form the acronym for name."""
+        return tuple(map(first, filter(iscap, name.split())))
+&gt;&gt;&gt; acronym('University of California Berkeley Undergraduate Graphics Group')
+('U', 'C', 'B', 'U', 'G', 'G')
+</code></pre>
+<p>這些不同問題的相似解法展示瞭如何使用通用的計算模式，例如映射、過濾和累計，來組合序列的接口約定上的操作。序列抽象讓我們編寫出這些簡明的解法。</p>
+<p>將程序表達為序列操作有助於我們設計模塊化的程序。也就是說，我們的設計由組合相關的獨立片段構建，每個片段都對序列進行轉換。通常，我們可以通過提供帶有接口約定的標準組件庫來鼓勵模塊化設計，接口約定以靈活的方式連接這些組件。</p>
+<p>**生成器表達式。**Python 語言包含第二個處理序列的途徑，叫做生成器表達式。它提供了與<code>map</code>和<code>reduce</code>相似的功能，但是需要更少的函數定義。</p>
+<p>生成器表達式組合了過濾和映射的概念，並集成於單一的表達式中，以下面的形式：</p>
+<pre><code>&lt;map expression&gt; for &lt;name&gt; in &lt;sequence expression&gt; if &lt;filter expression&gt;
+</code></pre>
+<p>為了求出生成器表達式，Python 先求出<code>&lt;sequence expression&gt;</code>，它必須返回一個可迭代值。之後，對於每個元素，按順序將元素值綁定到<code>&lt;name&gt;</code>，求出過濾器表達式，如果它產生真值，就會求出映射表達式。</p>
+<p>生成器表達式的求解結果值本身是個可迭代值。累計函數，比如<code>tuple</code>、<code>sum</code>、<code>max</code>和<code>min</code>可以將返回的對象作為參數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def acronym(name):
+        return tuple(w[0] for w in name.split() if iscap(w))
+&gt;&gt;&gt; def sum_even_fibs(n):
+        return sum(fib(k) for k in range(1, n+1) if fib(k) % 2 == 0)
+</code></pre>
+<p>生成器表達式是使用可迭代（例如序列）接口約定的特化語法。這些表達式包含了<code>map</code>和<code>filter</code>的大部分功能，但是避免了被調用函數的實際創建（或者，順便也避免了環境幀的創建需要調用這些函數）。</p>
+<p>**歸約。**在我們的示例中，我們使用特定的函數來累計結果，例如<code>tuple</code>或者<code>sum</code>。函數式編程語言（包括 Python）包含通用的高階累加器，具有多種名稱。Python 在<code>functools</code>模塊中包含<code>reduce</code>，它對序列中的元素從左到右依次調用二元函數，將序列歸約為一個值。下面的表達式計算了五個因數的積。</p>
+<pre><code class="language-py">&gt;&gt;&gt; from operator import mul
+&gt;&gt;&gt; from functools import reduce
+&gt;&gt;&gt; reduce(mul, (1, 2, 3, 4, 5))
+120
+</code></pre>
+<p>使用這個更普遍的累計形式，除了求和之外，我們也可以計算斐波那契數列中奇數的積，將序列用作接口約定。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def product_even_fibs(n):
+        """Return the product of the first n even Fibonacci numbers, except 0."""
+        return reduce(mul, filter(iseven, map(fib, range(2, n+1))))
+&gt;&gt;&gt; product_even_fibs(20)
+123476336640
+</code></pre>
+<p>與<code>map</code>、<code>filter</code>和<code>reduce</code>對應的高階過程的組合會再一次在第四章出現，在我們思考多臺計算機之間的分佈式計算方法的時候。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="2.2.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="2.4.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="2.2.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="2.4.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

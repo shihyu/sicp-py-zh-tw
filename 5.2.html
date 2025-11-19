@@ -1,0 +1,498 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>5.2 隱式序列 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h2 id="52-隱式序列"><a class="header" href="#52-隱式序列">5.2 隱式序列</a></h2>
+<p>序列可以使用一種程序結構來表示，它不將每個元素顯式儲存在內存中，這是高效處理有序數據的核心概念。為了將這個概念用於實踐，我們需要構造對象來提供序列中所有元素的訪問，但是不要事先把所有元素計算出來並儲存。</p>
+<p>這個概念的一個簡單示例就是第二章出現的<code>range</code>序列類型。<code>range</code>表示連續有界的整數序列。但是，它的每個元素並不顯式在內存中表示，當元素從<code>range</code>中獲取時，才被計算出來。所以，我們可以表示非常大的整數範圍。只有範圍的結束位置才被儲存為<code>range</code>對象的一部分，元素都被憑空計算出來。</p>
+<pre><code class="language-py">&gt;&gt;&gt; r = range(10000, 1000000000)
+&gt;&gt;&gt; r[45006230]
+45016230
+</code></pre>
+<p>這個例子中，當構造範圍示例時，並不是這個範圍內的所有 999,990,000 個整數都被儲存。反之，範圍對象將第一個元素 10,000 與下標相加 45,006,230 來產生第 45,016,230 個元素。計算所求的元素值並不從現有的表示中獲取，這是惰性計算的一個例子。計算機科學將惰性作為一種重要的計算工具加以讚揚。</p>
+<p>迭代器是提供底層有序數據集的有序訪問的對象。迭代器在許多編程語言中都是內建對象，包括 Python。迭代器抽象擁有兩個組成部分：一種獲取底層元素序列的下一個元素的機制，以及一種標識元素序列已經到達末尾，沒有更多剩餘元素的機制。在帶有內建對象系統的編程語言中，這個抽象通常相當於可以由類實現的特定接口。Python 的迭代器接口會在下一節中描述。</p>
+<p>迭代器的實用性來源於一個事實，底層數據序列並不能顯式在內存中表達。迭代器提供了一種機制，可以依次計算序列中的每個值，但是所有元素不需要連續儲存。反之，當下個元素從迭代器獲取的時候，這個元素會按照請求計算，而不是從現有的內存來源中獲取。</p>
+<p>範圍可以惰性計算序列中的元素，因為序列的表示是統一的，並且任何元素都可以輕易從範圍的起始和結束位置計算出來。迭代器支持更廣泛的底層有序數據集的惰性生成，因為它們不需要提供底層序列任意元素的訪問途徑。反之，它們僅僅需要按照順序，在每次其它元素被請求的時候，計算出序列的下一個元素。雖然不像序列可訪問任意元素那樣靈活（叫做隨機訪問），有序數據序列的順序訪問對於數據處理應用來說已經足夠了。</p>
+<h3 id="521-python-迭代器"><a class="header" href="#521-python-迭代器">5.2.1 Python 迭代器</a></h3>
+<p>Python 迭代器接口包含兩個消息。<code>__next__</code>消息向迭代器獲取所表示的底層序列的下一個元素。為了對<code>__next__</code>方法調用做出回應，迭代器可以執行任何計算來獲取或計算底層數據序列的下一個元素。<code>__next__</code>的調用讓迭代器產生變化：它們向前移動迭代器的位置。所以多次調用<code>__next__</code>會有序返回底層序列的元素。在<code>__next__</code>的調用過程中，Python 通過<code>StopIteration</code>異常，來表示底層數據序列已經到達末尾。</p>
+<p>下面的<code>Letters</code>類迭代了從<code>a</code>到<code>d</code>字母的底層序列。成員變量<code>current</code>儲存了序列中的當前字母。<code>__next__</code>方法返回這個字母，並且使用它來計算<code>current</code>的新值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Letters(object):
+        def __init__(self):
+            self.current = 'a'
+        def __next__(self):
+            if self.current &gt; 'd':
+                raise StopIteration
+            result = self.current
+            self.current = chr(ord(result)+1)
+            return result
+        def __iter__(self):
+            return self
+</code></pre>
+<p><code>__iter__</code>消息是 Python 迭代器所需的第二個消息。它只是簡單返回迭代器，它對於提供迭代器和序列的通用接口很有用，在下一節會描述。</p>
+<p>使用這個類，我們就可以訪問序列中的字母：</p>
+<pre><code class="language-py">&gt;&gt;&gt; letters = Letters()
+&gt;&gt;&gt; letters.__next__()
+'a'
+&gt;&gt;&gt; letters.__next__()
+'b'
+&gt;&gt;&gt; letters.__next__()
+'c'
+&gt;&gt;&gt; letters.__next__()
+'d'
+&gt;&gt;&gt; letters.__next__()
+Traceback (most recent call last):
+  File "&lt;stdin&gt;", line 1, in &lt;module&gt;
+  File "&lt;stdin&gt;", line 12, in next
+StopIteration
+</code></pre>
+<p><code>Letters</code>示例只能迭代一次。一旦<code>__next__()</code>方法產生了<code>StopIteration</code>異常，它就從此之後一直這樣了。除非創建新的實例，否則沒有辦法來重置它。</p>
+<p>迭代器也允許我們表示無限序列，通過實現永遠不會產生<code>StopIteration</code>異常的<code>__next__</code>方法。例如，下面展示的<code>Positives</code>類迭代了正整數的無限序列：</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Positives(object):
+        def __init__(self):
+            self.current = 0;
+        def __next__(self):
+            result = self.current
+            self.current += 1
+            return result
+        def __iter__(self):
+            return self
+</code></pre>
+<h3 id="522-for語句"><a class="header" href="#522-for語句">5.2.2 <code>for</code>語句</a></h3>
+<p>Python 中，序列可以通過實現<code>__iter__</code>消息用於迭代。如果一個對象表示有序數據，它可以在<code>for</code>語句中用作可迭代對象，通過回應<code>__iter__</code>消息來返回迭代器。這個迭代器應擁有<code>__next__()</code>方法，依次返回序列中的每個元素，最後到達序列末尾時產生<code>StopIteration</code>異常。</p>
+<pre><code class="language-py">&gt;&gt;&gt; counts = [1, 2, 3]
+&gt;&gt;&gt; for item in counts:
+        print(item)
+1
+2
+3
+</code></pre>
+<p>在上面的實例中，<code>counts</code>列表返回了迭代器，作為<code>__iter__()</code>方法調用的回應。<code>for</code>語句之後反覆調用迭代器的<code>__next__()</code>方法，並且每次都將返回值賦給<code>item</code>。這個過程一直持續，直到迭代器產生了<code>StopIteration</code>異常，這時<code>for</code>語句就終止了。</p>
+<p>使用我們關於迭代器的知識，我們可以拿<code>while</code>、賦值和<code>try</code>語句實現<code>for</code>語句的求值規則：</p>
+<pre><code class="language-py">&gt;&gt;&gt; i = counts.__iter__()
+&gt;&gt;&gt; try:
+        while True:
+            item = i.__next__()
+            print(item)
+    except StopIteration:
+        pass
+1
+2
+3
+</code></pre>
+<p>在上面，調用<code>counts</code>的<code>__iter__</code>方法所返回的迭代器綁定到了名稱<code>i</code>上面，便於依次獲取每個元素。<code>StopIteration</code>異常的處理子句不做任何事情，但是這個異常的處理提供了退出<code>while</code>循環的控制機制。</p>
+<h3 id="523-生成器和yield語句"><a class="header" href="#523-生成器和yield語句">5.2.3 生成器和<code>yield</code>語句</a></h3>
+<p>上面的<code>Letters</code>和<code>Positives</code>對象需要我們引入一種新的字段，<code>self.current</code>，來跟蹤序列的處理過程。在上面所示的簡單序列中，這可以輕易實現。但對於複雜序列，<code>__next__()</code>很難在計算中節省空間。生成器允許我們通過利用 Python 解釋器的特性定義更復雜的迭代。</p>
+<p>生成器是由一類特殊函數，叫做生成器函數返回的迭代器。生成器函數不同於普通的函數，因為它不在函數體中包含<code>return</code>語句，而是使用<code>yield</code>語句來返回序列中的元素。</p>
+<p>生成器不使用任何對象屬性來跟蹤序列的處理過程。它們控制生成器函數的執行，每次<code>__next__</code>方法調用時，它們執行到下一個<code>yield</code>語句。<code>Letters</code>迭代可以使用生成器函數實現得更加簡潔。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def letters_generator():
+        current = 'a'
+        while current &lt;= 'd':
+            yield current
+            current = chr(ord(current)+1)
+&gt;&gt;&gt; for letter in letters_generator():
+        print(letter)
+a
+b
+c
+d
+</code></pre>
+<p>即使我們永不顯式定義<code>__iter__()</code>或<code>__next__()</code>方法，Python 會理解當我們使用<code>yield</code>語句時，我們打算定義生成器函數。調用時，生成器函數並不返回特定的產出值，而是返回一個生成器（一種迭代器），它自己就可以返回產出的值。生成器對象擁有<code>__iter__</code>和<code>__next__</code>方法，每個對<code>__next__</code>的調用都會從上次停留的地方繼續執行生成器函數，直到另一個<code>yield</code>語句執行的地方。</p>
+<p><code>__next__</code>第一次調用時，程序從<code>letters_generator</code>的函數體一直執行到進入<code>yield</code>語句。之後，它暫停並返回<code>current</code>值。<code>yield</code>語句並不破壞新創建的環境，而是為之後的使用保留了它。當<code>__next__</code>再次調用時，執行在它停留的地方恢復。<code>letters_generator</code>作用域中<code>current</code>和任何所綁定名稱的值都會在隨後的<code>__next__</code>調用中保留。</p>
+<p>我們可以通過手動調用<code>__next__()</code>來遍歷生成器：</p>
+<pre><code class="language-py">&gt;&gt;&gt; letters = letters_generator()
+&gt;&gt;&gt; type(letters)
+&lt;class 'generator'&gt;
+&gt;&gt;&gt; letters.__next__()
+'a'
+&gt;&gt;&gt; letters.__next__()
+'b'
+&gt;&gt;&gt; letters.__next__()
+'c'
+&gt;&gt;&gt; letters.__next__()
+'d'
+&gt;&gt;&gt; letters.__next__()
+Traceback (most recent call last):
+  File "&lt;stdin&gt;", line 1, in &lt;module&gt;
+StopIteration
+</code></pre>
+<p>在第一次<code>__next__()</code>調用之前，生成器並不會開始執行任何生成器函數體中的語句。</p>
+<h3 id="524-可迭代對象"><a class="header" href="#524-可迭代對象">5.2.4 可迭代對象</a></h3>
+<p>Python 中，迭代只會遍歷一次底層序列的元素。在遍歷之後，迭代器在<code>__next__()</code>調用時會產生<code>StopIteration</code>異常。許多應用需要迭代多次元素。例如，我們需要對一個列表迭代多次來枚舉所有的元素偶對：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def all_pairs(s):
+        for item1 in s:
+            for item2 in s:
+                yield (item1, item2)
+&gt;&gt;&gt; list(all_pairs([1, 2, 3]))
+[(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)]
+</code></pre>
+<p>序列本身不是迭代器，但是它是可迭代對象。Python 的可迭代接口只包含一個消息，<code>__iter__</code>，返回一個迭代器。Python 中內建的序列類型在<code>__iter__</code>方法調用時，返回迭代器的新實例。如果一個可迭代對象在每次調用<code>__iter__</code>時返回了迭代器的新實例，那麼它就能被迭代多次。</p>
+<p>新的可迭代類可以通過實現可迭代接口來定義。例如，下面的可迭代對象<code>LetterIterable</code>類在每次調用<code>__iter__</code>時返回新的迭代器來迭代字母。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class LetterIterable(object):
+        def __iter__(self):
+            current = 'a'
+            while current &lt;= 'd':
+                yield current
+                current = chr(ord(current)+1)
+</code></pre>
+<p><code>__iter__</code>方法是個生成器函數，它返回一個生成器對象，產出從<code>'a'</code>到<code>'d'</code>的字母。</p>
+<p><code>Letters</code>迭代器對象在單次迭代之後就被“用完”了，但是<code>LetterIterable</code>對象可被迭代多次。所以，<code>LetterIterable</code>示例可以用於<code>all_pairs</code>的參數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; letters = LetterIterable()
+&gt;&gt;&gt; all_pairs(letters).__next__()
+('a', 'a')
+</code></pre>
+<h3 id="525-流"><a class="header" href="#525-流">5.2.5 流</a></h3>
+<p>流提供了一種隱式表示有序數據的最終方式。流是惰性計算的遞歸列表。就像第三章的<code>Rlist</code>類那樣，<code>Stream</code>實例可以響應對其第一個元素和剩餘部分的獲取請求。同樣，<code>Stream</code>的剩餘部分還是<code>Stream</code>。然而不像<code>RList</code>，流的剩餘部分只在查找時被計算，而不是事先存儲。也就是說流的剩餘部分是惰性計算的。</p>
+<p>為了完成這個惰性求值，流會儲存計算剩餘部分的函數。無論這個函數在什麼時候調用，它的返回值都作為流的一部分，儲存在叫做<code>_rest</code>的屬性中。下劃線表示它不應直接訪問。可訪問的屬性<code>rest</code>是個方法，它返回流的剩餘部分，並在必要時計算它。使用這個設計，流可以儲存計算剩餘部分的方式，而不用總是顯式儲存它們。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Stream(object):
+        """A lazily computed recursive list."""
+        def __init__(self, first, compute_rest, empty=False):
+            self.first = first
+            self._compute_rest = compute_rest
+            self.empty = empty
+            self._rest = None
+            self._computed = False
+        @property
+        def rest(self):
+            """Return the rest of the stream, computing it if necessary."""
+            assert not self.empty, 'Empty streams have no rest.'
+            if not self._computed:
+                self._rest = self._compute_rest()
+                self._computed = True
+            return self._rest
+        def __repr__(self):
+            if self.empty:
+                return '&lt;empty stream&gt;'
+            return 'Stream({0}, &lt;compute_rest&gt;)'.format(repr(self.first))
+&gt;&gt;&gt; Stream.empty = Stream(None, None, True)
+</code></pre>
+<p>遞歸列表可使用嵌套表達式來定義。例如，我們可以創建<code>RList</code>，來表達<code>1</code>和<code>5</code>的序列，像下面這樣：</p>
+<pre><code class="language-py">&gt;&gt;&gt; r = Rlist(1, Rlist(2+3, Rlist.empty))
+</code></pre>
+<p>與之類似，我們可以創建一個<code>Stream</code>來表示相同序列。<code>Stream</code>在請求剩餘部分之前，並不會實際計算下一個元素<code>5</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; s = Stream(1, lambda: Stream(2+3, lambda: Stream.empty))
+</code></pre>
+<p>這裡，<code>1</code>是流的第一個元素，後面的<code>lambda</code>表達式是用於計算流的剩餘部分的函數。被計算的流的第二個元素又是一個返回空流的函數。</p>
+<p>訪問遞歸列表<code>r</code>和流<code>s</code>中的元素擁有相似的過程。但是，<code>5</code>儲存在了<code>r</code>之中，而對於<code>s</code>來說，它在首次被請求時通過加法來按要求計算。</p>
+<pre><code class="language-py">&gt;&gt;&gt; r.first
+1
+&gt;&gt;&gt; s.first
+1
+&gt;&gt;&gt; r.rest.first
+5
+&gt;&gt;&gt; s.rest.first
+5
+&gt;&gt;&gt; r.rest
+Rlist(5)
+&gt;&gt;&gt; s.rest
+Stream(5, &lt;compute_rest&gt;)
+</code></pre>
+<p>雖然 <code>r</code> 的 <code>rest</code> 是一個單元素遞歸列表，但 <code>s</code> 的其餘部分包括一個計算其餘部分的函數；它將返回空流的事實可能還沒有被發現。</p>
+<p>當構造一個 <code>Stream</code> 實例時，字段 <code>self._computed</code> 為 <code>False</code> ，表示 <code>Stream</code> 的 <code>_rest</code> 還沒有被計算。當通過點表達式請求 <code>rest</code> 屬性時，會調用 <code>rest</code> 方法，以 <code>self._rest = self.compute_rest</code> 觸發計算。由於 <code>Stream</code> 中的緩存機制，<code>compute_rest</code> 函數只被調用一次。</p>
+<p><code>compute_rest</code> 函數的基本屬性是它不接受任何參數，並返回一個 <code>Stream</code>。</p>
+<p>惰性求值使我們能夠用流來表示無限的順序數據集。例如，我們可以從任意 <code>first</code> 開始表示遞增的整數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_integer_stream(first=1):
+      def compute_rest():
+        return make_integer_stream(first+1)
+      return Stream(first, compute_rest)
+&gt;&gt;&gt; ints = make_integer_stream()
+&gt;&gt;&gt; ints
+Stream(1, &lt;compute_rest&gt;)
+&gt;&gt;&gt; ints.first
+1
+</code></pre>
+<p>當<code>make_integer_stream</code>首次被調用時，它返回了一個流，流的<code>first</code>是序列中第一個整數（默認為<code>1</code>）。但是，<code>make_integer_stream</code>實際是遞歸的，因為這個流的<code>compute_rest</code>以自增的參數再次調用了<code>make_integer_stream</code>。這會讓<code>make_integer_stream</code>變成遞歸的，同時也是惰性的。</p>
+<pre><code class="language-py">&gt;&gt;&gt; ints.first
+1
+&gt;&gt;&gt; ints.rest.first
+2
+&gt;&gt;&gt; ints.rest.rest
+Stream(3, &lt;compute_rest&gt;)
+</code></pre>
+<p>無論何時請求整數流的<code>rest</code>，都僅僅遞歸調用<code>make_integer_stream</code>。</p>
+<p>操作序列的相同高階函數 -- <code>map</code>和<code>filter</code> -- 同樣可應用於流，雖然它們的實現必須修改來惰性調用它們的參數函數。<code>map_stream</code>在一個流上映射函數，這會產生一個新的流。局部定義的<code>compute_rest</code>函數確保了無論什麼時候<code>rest</code>被計算出來，這個函數都會在流的剩餘部分上映射。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def map_stream(fn, s):
+        if s.empty:
+            return s
+        def compute_rest():
+            return map_stream(fn, s.rest)
+        return Stream(fn(s.first), compute_rest)
+</code></pre>
+<p>流可以通過定義<code>compute_rest</code>函數來過濾，這個函數在流的剩餘部分上調用過濾器函數。如果過濾器函數拒絕了流的第一個元素，剩餘部分會立即計算出來。因為<code>filter_stream</code>是遞歸的，剩餘部分可能會多次計算直到找到了有效的<code>first</code>元素。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def filter_stream(fn, s):
+        if s.empty:
+            return s
+        def compute_rest():
+            return filter_stream(fn, s.rest)
+        if fn(s.first):
+            return Stream(s.first, compute_rest)
+        return compute_rest()
+</code></pre>
+<p><code>map_stream</code>和<code>filter_stream</code>展示了流式處理的常見模式：無論流的剩餘部分何時被計算，局部定義的<code>compute_rest</code>函數都會對流的剩餘部分遞歸調用某個處理函數。</p>
+<p>為了觀察流的內容，我們需要將其截斷為有限長度，並轉換為 Python <code>list</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def truncate_stream(s, k):
+        if s.empty or k == 0:
+            return Stream.empty
+        def compute_rest():
+            return truncate_stream(s.rest, k-1)
+        return Stream(s.first, compute_rest)
+&gt;&gt;&gt; def stream_to_list(s):
+        r = []
+        while not s.empty:
+            r.append(s.first)
+            s = s.rest
+        return r
+</code></pre>
+<p>這些便利的函數允許我們驗證<code>map_stream</code>的實現，使用一個非常簡單的例子，從<code>3</code>到<code>7</code>的整數平方。</p>
+<pre><code class="language-py">&gt;&gt;&gt; s = make_integer_stream(3)
+&gt;&gt;&gt; s
+Stream(3, &lt;compute_rest&gt;)
+&gt;&gt;&gt; m = map_stream(lambda x: x*x, s)
+&gt;&gt;&gt; m
+Stream(9, &lt;compute_rest&gt;)
+&gt;&gt;&gt; stream_to_list(truncate_stream(m, 5))
+[9, 16, 25, 36, 49]
+</code></pre>
+<p>我們可以使用我們的<code>filter_stream</code>函數來定義素數流，使用埃拉託斯特尼篩法（sieve of Eratosthenes），它對整數流進行過濾，移除第一個元素的所有倍數數值。通過成功過濾出每個素數，所有合數都從流中移除了。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def primes(pos_stream):
+        def not_divible(x):
+            return x % pos_stream.first != 0
+        def compute_rest():
+            return primes(filter_stream(not_divible, pos_stream.rest))
+        return Stream(pos_stream.first, compute_rest)
+</code></pre>
+<p>通過截斷<code>primes</code>流，我們可以枚舉素數的任意前綴：</p>
+<pre><code class="language-py">&gt;&gt;&gt; p1 = primes(make_integer_stream(2))
+&gt;&gt;&gt; stream_to_list(truncate_stream(p1, 7))
+[2, 3, 5, 7, 11, 13, 17]
+</code></pre>
+<p>流和迭代器不同，因為它們可以多次傳遞給純函數，並且每次都產生相同的值。素數流並沒有在轉換為列表之後“用完”。也就是說，在將流的前綴轉換為列表之後，<code>p1</code>的第一個元素仍舊是<code>2</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; p1.first
+2
+</code></pre>
+<p>就像遞歸列表提供了序列抽象的簡單實現，流提供了簡單、函數式的遞歸數據結構，它通過高階函數的使用實現了惰性求值。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="5.1.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="5.3.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="5.1.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="5.3.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>2.2 數據抽象 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="22-數據抽象"><a class="header" href="#22-數據抽象">2.2 數據抽象</a></h1>
+<blockquote>
+<p>來源：<a href="http://www-inst.eecs.berkeley.edu/~cs61a/sp12/book/objects.html#introduction">2.2   Data Abstraction</a></p>
+</blockquote>
+<blockquote>
+<p>譯者：<a href="https://github.com/wizardforcel">飛龍</a></p>
+</blockquote>
+<blockquote>
+<p>協議：<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</blockquote>
+<p>由於我們希望在程序中表達世界中的大量事物，我們發現它們的大多數都具有複合結構。日期是年月日，地理位置是精度和緯度。為了表示位置，我們希望程序語言具有將精度和緯度“粘合”為一對數據的能力 -- 也就是一個複合數據結構 -- 使我們的程序能夠以一種方式操作數據，將位置看做單個概念單元，它擁有兩個部分。</p>
+<p>複合數據的使用也讓我們增加程序的模塊性。如果我們可以直接將地理位置看做對象來操作，我們就可以將程序的各個部分分離，它們根據這些值如何表示來從本質上處理這些值。將某個部分從程序中分離的一般技巧是一種叫做數據抽象的強大的設計方法論。這個部分用於處理數據表示，而程序用於操作數據。數據抽象使程序更易於設計、維護和修改。</p>
+<p>數據抽象的特徵類似於函數抽象。當我們創建函數抽象時，函數如何實現的細節被隱藏了，而且特定的函數本身可以被任何具有相同行為的函數替換。換句話說，我們可以構造抽象來使函數的使用方式和函數的實現細節分離。與之相似，數據抽象是一種方法論，使我們將複合數據對象的使用細節與它的構造方式隔離。</p>
+<p>數據抽象的基本概念是構造操作抽象數據的程序。也就是說，我們的程序應該以一種方式來使用數據，對數據做出儘可能少的假設。同時，需要定義具體的數據表示，獨立於使用數據的程序。我們系統中這兩部分的接口是一系列函數，叫做選擇器和構造器，它們基於具體表示實現了抽象數據。為了演示這個技巧，我們需要考慮如何設計一系列函數來操作有理數。</p>
+<p>當你閱讀下一節時，要記住當今編寫的多數 Python 代碼使用了非常高級的抽象數據類型，它們內建於語言中，比如類、字典和列表。由於我們正在瞭解這些抽象的工作原理，我們自己不能使用它們。所以，我們會編寫一些不那麼 Python 化的代碼 -- 它並不是在語言中實現我們的概念的通常方式。但是，我們所編寫的代碼出於教育目的，它展示了這些抽象如何構建。要記住計算機科學並不只是學習如何使用編程語言，也學習它們的工作原理。</p>
+<h2 id="221-示例有理數的算術"><a class="header" href="#221-示例有理數的算術">2.2.1 示例：有理數的算術</a></h2>
+<p>有理數可表示為整數的比值，並且它組成了實數的一個重要子類。類似於<code>1/3</code>或者<code>17/29</code>的有理數通常可編寫為：</p>
+<pre><code>&lt;numerator&gt;/&lt;denominator&gt;
+</code></pre>
+<p>其中，<code>&lt;numerator&gt;</code>和<code>&lt;denominator&gt;</code>都是值為整數的佔位符。有理數的值需要兩部分來描述。</p>
+<p>有理數在計算機科學中很重要，因為它們就像整數那樣，可以準確表示。無理數（比如<code>pi</code> 或者 <code>e</code> 或者 <code>sqrt(2)</code>）會使用有限的二元展開代替為近似值。所以在原則上，有理數的處理應該讓我們避免算術中的近似誤差。</p>
+<p>但是，一旦我們真正將分子與分母相除，我們就會只剩下截斷的小數近似值：</p>
+<pre><code class="language-py">&gt;&gt;&gt; 1/3
+0.3333333333333333
+</code></pre>
+<p>當我們開始執行測試時，這個近似值的問題就會出現：</p>
+<pre><code class="language-py">&gt;&gt;&gt; 1/3 == 0.333333333333333300000  # Beware of approximations
+True
+</code></pre>
+<p>計算機如何將實數近似為定長的小數擴展，是另一門課的話題。這裡的重要概念是，通過將有理數表示為整數的比值，我們能夠完全避免近似問題。所以出於精確，我們希望將分子和分母分離，但是將它們看做一個單元。</p>
+<p>我們從函數抽象中瞭解到，我們可以在瞭解某些部分的實現之前開始編出東西來。讓我們一開始假設我們已經擁有一種從分子和分母中構造有理數的方式。我們也假設，給定一個有理數，我們都有辦法來提取（或選中）它的分子和分母。讓我們進一步假設，構造器和選擇器以下面三個函數來提供：</p>
+<ul>
+<li><code>make_rat(n, d)</code>返回分子為<code>n</code>和分母為<code>d</code>的有理數。</li>
+<li><code>numer(x)</code>返回有理數<code>x</code>的分子。</li>
+<li><code>denom(x)</code>返回有理數<code>x</code>的分母。</li>
+</ul>
+<p>我們在這裡正在使用一個強大的合成策略：心想事成。我們並沒有說有理數如何表示，或者<code>numer</code>、<code>denom</code>和<code>make_rat</code>如何實現。即使這樣，如果我們擁有了這三個函數，我們就可以執行加法、乘法，以及測試有理數的相等性，通過調用它們：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def add_rat(x, y):
+        nx, dx = numer(x), denom(x)
+        ny, dy = numer(y), denom(y)
+        return make_rat(nx * dy + ny * dx, dx * dy)
+&gt;&gt;&gt; def mul_rat(x, y):
+        return make_rat(numer(x) * numer(y), denom(x) * denom(y))
+&gt;&gt;&gt; def eq_rat(x, y):
+        return numer(x) * denom(y) == numer(y) * denom(x)
+</code></pre>
+<p>現在我們擁有了由選擇器函數<code>numer</code>和<code>denom</code>，以及構造器函數<code>make_rat</code>定義的有理數操作。但是我們還沒有定義這些函數。我們需要以某種方式來將分子和分母粘合為一個單元。</p>
+<h2 id="222-元組"><a class="header" href="#222-元組">2.2.2 元組</a></h2>
+<p>為了實現我們的數據抽象的具體層面，Python 提供了一種複合數據結構叫做<code>tuple</code>，它可以由逗號分隔的值來構造。雖然並不是嚴格要求，圓括號通常在元組周圍。</p>
+<pre><code class="language-py">&gt;&gt;&gt; (1, 2)
+(1, 2)
+</code></pre>
+<p>元組的元素可以由兩種方式解構。第一種是我們熟悉的多重賦值：</p>
+<pre><code class="language-py">&gt;&gt;&gt; pair = (1, 2)
+&gt;&gt;&gt; pair
+(1, 2)
+&gt;&gt;&gt; x, y = pair
+&gt;&gt;&gt; x
+1
+&gt;&gt;&gt; y
+2
+</code></pre>
+<p>實際上，多重賦值的本質是創建和解構元組。</p>
+<p>訪問元組元素的第二種方式是通過下標運算符，寫作方括號：</p>
+<pre><code class="language-py">&gt;&gt;&gt; pair[0]
+1
+&gt;&gt;&gt; pair[1]
+2
+</code></pre>
+<p>Python 中的元組（以及多數其它編程語言中的序列）下標都以 0 開始，也就是說，下標 0 表示第一個元素，下標 1 表示第二個元素，以此類推。我們對這個下標慣例的直覺是，下標表示一個元素距離元組開頭有多遠。</p>
+<p>與元素選擇操作等價的函數叫做<code>__getitem__</code>，它也使用位置在元組中選擇元素，位置的下標以 0 開始。</p>
+<pre><code class="language-py">&gt;&gt;&gt; from operator import getitem
+&gt;&gt;&gt; getitem(pair, 0)
+1
+</code></pre>
+<p>元素是原始類型，也就是說 Python 的內建運算符可以操作它們。我們不久之後再來看元素的完整特性。現在，我們只對元組如何作為膠水來實現抽象數據類型感興趣。</p>
+<p>**表示有理數。**元素提供了一個自然的方式來將有理數實現為一對整數：分子和分母。我們可以通過操作二元組來實現我們的有理數構造器和選擇器函數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_rat(n, d):
+        return (n, d)
+&gt;&gt;&gt; def numer(x):
+        return getitem(x, 0)
+&gt;&gt;&gt; def denom(x):
+        return getitem(x, 1)
+</code></pre>
+<p>用於打印有理數的函數完成了我們對抽象數據結構的實現。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def str_rat(x):
+        """Return a string 'n/d' for numerator n and denominator d."""
+        return '{0}/{1}'.format(numer(x), denom(x))
+</code></pre>
+<p>將它與我們之前定義的算術運算放在一起，我們可以使用我們定義的函數來操作有理數了。</p>
+<pre><code class="language-py">&gt;&gt;&gt; half = make_rat(1, 2)
+&gt;&gt;&gt; str_rat(half)
+'1/2'
+&gt;&gt;&gt; third = make_rat(1, 3)
+&gt;&gt;&gt; str_rat(mul_rat(half, third))
+'1/6'
+&gt;&gt;&gt; str_rat(add_rat(third, third))
+'6/9'
+</code></pre>
+<p>就像最後的例子所展示的那樣，我們的有理數實現並沒有將有理數化為最簡。我們可以通過修改<code>make_rat</code>來補救。如果我們擁有用於計算兩個整數的最大公約數的函數，我們可以在構造一對整數之前將分子和分母化為最簡。這可以使用許多實用工具，例如 Python 庫中的現存函數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; from fractions import gcd
+&gt;&gt;&gt; def make_rat(n, d):
+        g = gcd(n, d)
+        return (n//g, d//g)
+</code></pre>
+<p>雙斜槓運算符<code>//</code>表示整數除法，它會向下取整除法結果的小數部分。由於我們知道<code>g</code>能整除<code>n</code>和<code>d</code>，整數除法正好適用於這裡。現在我們的</p>
+<pre><code class="language-py">&gt;&gt;&gt; str_rat(add_rat(third, third))
+'2/3'
+</code></pre>
+<p>符合要求。這個修改只通過修改構造器來完成，並沒有修改任何實現實際算術運算的函數。</p>
+<p>**擴展閱讀。**上面的<code>str_rat</code>實現使用了格式化字符串，它包含了值的佔位符。如何使用格式化字符串和<code>format</code>方法的細節請見 Dive Into Python 3 的<a href="http://diveintopython3.ep.io/strings.html#formatting-strings">格式化字符串</a>一節。</p>
+<h2 id="223-抽象界限"><a class="header" href="#223-抽象界限">2.2.3 抽象界限</a></h2>
+<p>在以更多複合數據和數據抽象的例子繼續之前，讓我們思考一些由有理數示例產生的問題。我們使用構造器<code>make_rat</code>和選擇器<code>numer</code>和<code>denom</code>定義了操作。通常，數據抽象的底層概念是，基於某個值的類型的操作如何表達，為這個值的類型確定一組基本的操作。之後使用這些操作來操作數據。</p>
+<p>我們可以將有理數系統想象為一系列層級。</p>
+<p><img src="img/barriers.png" alt="" /></p>
+<p>平行線表示隔離系統不同層級的界限。每一層上，界限分離了使用數據抽象的函數（上面）和實現數據抽象的函數（下面）。使用有理數的程序僅僅通過算術函數來操作它們：<code>add_rat</code>、<code>mul_rat</code>和<code>eq_rat</code>。相應地，這些函數僅僅由構造器和選擇器<code>make_rat</code>、<code>numer</code>和<code>and denom</code>來實現，它們本身由元組實現。元組如何實現的字節和其它層級沒有關係，只要元組支持選擇器和構造器的實現。</p>
+<p>每一層上，盒子中的函數強制劃分了抽象的邊界，因為它們僅僅依賴於上層的表現（通過使用）和底層的實現（通過定義）。這樣，抽象界限可以表現為一系列函數。</p>
+<p>抽象界限具有許多好處。一個好處就是，它們使程序更易於維護和修改。很少的函數依賴於特定的表現，當一個人希望修改表現時，不需要做很多修改。</p>
+<h2 id="224-數據屬性"><a class="header" href="#224-數據屬性">2.2.4 數據屬性</a></h2>
+<p>我們通過實現算術運算來開始實現有理數，實現為這三個非特定函數：<code>make_rat</code>、<code>numer</code>和<code>denom</code>。這裡，我們可以認為已經定義了數據對象 -- 分子、分母和有理數 -- 上的運算，它們的行為由這三個函數規定。</p>
+<p>但是數據意味著什麼？我們還不能說“提供的選擇器和構造器實現了任何東西”。我們需要保證這些函數一起規定了正確的行為。也就是說，如果我們從整數<code>n</code>和<code>d</code>中構造了有理數<code>x</code>，那麼<code>numer(x)/denom(x)</code>應該等於<code>n/d</code>。</p>
+<p>通常，我們可以將抽象數據類型當做一些選擇器和構造器的集合，並帶有一些行為條件。只要滿足了行為條件（比如上面的除法特性），這些函數就組成了數據類型的有效表示。</p>
+<p>這個觀點可以用在其他數據類型上，例如我們為實現有理數而使用的二元組。我們實際上不會談論元組是什麼，而是談論由語言提供的，用於操作和創建元組的運算符。我們現在可以描述二元組的行為條件，二元組通常叫做偶對，在表示有理數的問題中有所涉及。</p>
+<p>為了實現有理數，我們需要一種兩個整數的粘合形式，它具有下列行為：</p>
+<ul>
+<li>如果一個偶對<code>p</code>由<code>x</code>和<code>y</code>構造，那麼<code>getitem_pair(p, 0)</code>返回<code>x</code>，<code>getitem_pair(p, 1)</code>返回<code>y</code>。</li>
+</ul>
+<p>我們可以實現<code>make_pair</code>和<code>getitem_pair</code>，它們和元組一樣滿足這個描述：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_pair(x, y):
+        """Return a function that behaves like a pair."""
+        def dispatch(m):
+            if m == 0:
+                return x
+            elif m == 1:
+                return y
+        return dispatch
+&gt;&gt;&gt; def getitem_pair(p, i):
+        """Return the element at index i of pair p."""
+        return p(i)
+</code></pre>
+<p>使用這個實現，我們可以創建和操作偶對：</p>
+<pre><code class="language-py">&gt;&gt;&gt; p = make_pair(1, 2)
+&gt;&gt;&gt; getitem_pair(p, 0)
+1
+&gt;&gt;&gt; getitem_pair(p, 1)
+2
+</code></pre>
+<p>這個函數的用法不同於任何直觀上的，數據應該是什麼的概念。而且，這些函數滿足於在我們的程序中表示覆合數據。</p>
+<p>需要注意的微妙的一點是，由<code>make_pair</code>返回的值是叫做<code>dispatch</code>的函數，它接受參數<code>m</code>並返回<code>x</code>或<code>y</code>。之後，<code>getitem_pair</code>調用了這個函數來獲取合適的值。我們在這一章中會多次返回這個調度函數的話題。</p>
+<p>這個偶對的函數表示並不是 Python 實際的工作機制（元組實現得更直接，出於性能因素），但是它可以以這種方式工作。這個函數表示雖然不是很明顯，但是是一種足夠完美來表示偶對的方式，因為它滿足了偶對唯一需要滿足的條件。這個例子也表明，將函數當做值來操作的能力，提供給我們表示複合數據的能力。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="2.1.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="2.3.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="2.1.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="2.3.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

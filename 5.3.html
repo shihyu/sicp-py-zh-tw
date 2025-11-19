@@ -1,0 +1,378 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>5.3 協程 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h2 id="53-協程"><a class="header" href="#53-協程">5.3 協程</a></h2>
+<p>這篇文章的大部分專注於將複雜程序解構為小型、模塊化組件的技巧。當一個帶有複雜行為的函數邏輯劃分為幾個獨立的、本身為函數的步驟時，這些函數叫做輔助函數或者子過程。子過程由主函數調用，主函數負責協調子函數的使用。</p>
+<p><img src="img/subroutine.png" alt="" /></p>
+<p>這一節中，我們使用協程，引入了一種不同的方式來解構複雜的計算。它是一種針對有序數據的任務處理方式。就像子過程那樣，協程會計算複雜計算的一小步。但是，在使用協程時，沒有主函數來協調結果。反之，協程會自發鏈接到一起來組成流水線。可能有一些協程消耗輸入數據，並把它發送到其它協程。也可能有一些協程，每個都對發送給它的數據執行簡單的處理步驟。最後可能有另外一些協程輸出最終結果。</p>
+<p><img src="img/coroutine.png" alt="" /></p>
+<p>協程和子過程的差異是概念上的：子過程在主函數中位於下級，但是協程都是平等的，它們協作組成流水線，不帶有任何上級函數來負責以特定順序調用它們。</p>
+<p>這一節中，我們會學到 Python 如何通過<code>yield</code>和<code>send()</code>語句來支持協程的構建。之後，我們會看到協程在流水線中的不同作用，以及協程如何支持多任務。</p>
+<h3 id="531-python-協程"><a class="header" href="#531-python-協程">5.3.1 Python 協程</a></h3>
+<p>在之前一節中，我們介紹了生成器函數，它使用<code>yield</code>來返回一個值。Python 的生成器函數也可以使用<code>(yield)</code>語句來接受一個值。生成器對象上有兩個額外的方法：<code>send()</code>和<code>close()</code>，創建了一個模型使對象可以消耗或產出值。定義了這些對象的生成器函數叫做協程。</p>
+<p>協程可以通過<code>(yield)</code>語句來消耗值，向像下面這樣：</p>
+<pre><code class="language-py">value = (yield)
+</code></pre>
+<p>使用這個語法，在帶參數調用對象的<code>send</code>方法之前，執行流會停留在這條語句上。</p>
+<pre><code class="language-py">coroutine.send(data)
+</code></pre>
+<p>之後，執行會恢復，<code>value</code>會被賦為<code>data</code>的值。為了發射計算終止的信號，我們需要使用<code>close()</code>方法來關閉協程。這會在協程內部產生<code>GeneratorExit</code>異常，它可以由<code>try/except</code>子句來捕獲。</p>
+<p>下面的例子展示了這些概念。它是一個協程，用於打印匹配所提供的模式串的字符串。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def match(pattern):
+        print('Looking for ' + pattern)
+        try:
+            while True:
+                s = (yield)
+                if pattern in s:
+                    print(s)
+        except GeneratorExit:
+            print("=== Done ===")
+</code></pre>
+<p>我們可以使用一個模式串來初始化它，之後調用<code>__next__()</code>來開始執行：</p>
+<pre><code class="language-py">&gt;&gt;&gt; m = match("Jabberwock")
+&gt;&gt;&gt; m.__next__()
+Looking for Jabberwock
+</code></pre>
+<p>對<code>__next__()</code>的調用會執行函數體，所以<code>"Looking for jabberwock"</code>會被打印。語句會一直持續執行，直到遇到<code>line = (yield)</code>語句。之後，執行會暫停，並且等待一個發送給<code>m</code>的值。我們可以使用<code>send</code>來將值發送給它。</p>
+<pre><code class="language-py">&gt;&gt;&gt; m.send("the Jabberwock with eyes of flame")
+the Jabberwock with eyes of flame
+&gt;&gt;&gt; m.send("came whiffling through the tulgey wood")
+&gt;&gt;&gt; m.send("and burbled as it came")
+&gt;&gt;&gt; m.close()
+=== Done ===
+</code></pre>
+<p>當我們以一個值調用<code>m.send</code>時，協程<code>m</code>內部的求值會在<code>line = (yield)</code>語句處恢復，這裡會把發送的值賦給<code>line</code>變量。<code>m</code>中的語句會繼續求值，如果匹配的話會打印出那一行，並繼續執行循環，直到再次進入<code>line = (yield)</code>。之後，<code>m</code>中的求值會暫停，並在<code>m.send</code>調用後恢復。</p>
+<p>我們可以將使用<code>send()</code>和<code>yield</code>的函數鏈到一起來完成複雜的行為。例如，下面的函數將名為<code>text</code>的字符串分割為單詞，並把每個單詞發送給另一個協程。</p>
+<p>每個單詞都發送給了綁定到<code>next_coroutine</code>的協程，使<code>next_coroutine</code>開始執行，而且這個函數暫停並等待。它在<code>next_coroutine</code>暫停之前會一直等待，隨後這個函數恢復執行，發送下一個單詞或執行完畢。</p>
+<p>如果我們將上面定義的<code>match</code>和這個函數鏈到一起，我們就可以創建出一個程序，只打印出匹配特定單詞的單詞。</p>
+<pre><code class="language-py">&gt;&gt;&gt; text = 'Commending spending is offending to people pending lending!'
+&gt;&gt;&gt; matcher = match('ending')
+&gt;&gt;&gt; matcher.__next__()
+Looking for ending
+&gt;&gt;&gt; read(text, matcher)
+Commending
+spending
+offending
+pending
+lending!
+=== Done ===
+</code></pre>
+<p><code>read</code>函數向協程<code>matcher</code>發送每個單詞，協程打印出任何匹配<code>pattern</code>的輸入。在<code>matcher</code>協程中，<code>s = (yield)</code>一行等待每個發送進來的單詞，並且在執行到這一行之後將控制流交還給<code>read</code>。</p>
+<p><img src="img/read-match-coroutine.png" alt="" /></p>
+<h3 id="532-生產過濾和消耗"><a class="header" href="#532-生產過濾和消耗">5.3.2 生產、過濾和消耗</a></h3>
+<p>協程基於如何使用<code>yield</code>和<code>send()</code>而具有不同的作用：</p>
+<p><img src="img/produce-filter-consume.png" alt="" /></p>
+<ul>
+<li><strong>生產者</strong>創建序列中的物品，並使用<code>send()</code>，而不是<code>(yield)</code>。</li>
+<li><strong>過濾器</strong>使用<code>(yield)</code>來消耗物品並將結果使用<code>send()</code>發送給下一個步驟。</li>
+<li><strong>消費者</strong>使用<code>(yield)</code>來消耗物品，但是從不發送。</li>
+</ul>
+<p>上面的<code>read</code>函數是一個生產者的例子。它不使用<code>(yield)</code>，但是使用<code>send</code>來生產數據。函數<code>match</code>是個消費者的例子。它不使用<code>send</code>發送任何東西，但是使用<code>(yield)</code>來消耗數據。我們可以將<code>match</code>拆分為過濾器和消費者。過濾器是一個協程，只發送與它的模式相匹配的字符串。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def match_filter(pattern, next_coroutine):
+        print('Looking for ' + pattern)
+        try:
+            while True:
+                s = (yield)
+                if pattern in s:
+                    next_coroutine.send(s)
+        except GeneratorExit:
+            next_coroutine.close()
+</code></pre>
+<p>消費者是一個函數，只打印出發送給它的行：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def print_consumer():
+        print('Preparing to print')
+        try:
+            while True:
+                line = (yield)
+                print(line)
+        except GeneratorExit:
+            print("=== Done ===")
+</code></pre>
+<p>當過濾器或消費者被構建時，必須調用它的<code>__next__</code>方法來開始執行：</p>
+<pre><code class="language-py">&gt;&gt;&gt; printer = print_consumer()
+&gt;&gt;&gt; printer.__next__()
+Preparing to print
+&gt;&gt;&gt; matcher = match_filter('pend', printer)
+&gt;&gt;&gt; matcher.__next__()
+Looking for pend
+&gt;&gt;&gt; read(text, matcher)
+spending
+pending
+=== Done ===
+</code></pre>
+<p>即使名稱<code>filter</code>暗示移除元素，過濾器也可以轉換元素。下面的函數是個轉換元素的過濾器的示例。它消耗字符串併發送一個字典，包含了每個不同的字母在字符串中的出現次數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def count_letters(next_coroutine):
+        try:
+            while True:
+                s = (yield)
+                counts = {letter:s.count(letter) for letter in set(s)}
+                next_coroutine.send(counts)
+        except GeneratorExit as e:
+            next_coroutine.close()
+</code></pre>
+<p>我們可以使用它來計算文本中最常出現的字母，並使用一個消費者，將字典合併來找出最常出現的鍵。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def sum_dictionaries():
+        total = {}
+        try:
+            while True:
+                counts = (yield)
+                for letter, count in counts.items():
+                    total[letter] = count + total.get(letter, 0)
+        except GeneratorExit:
+            max_letter = max(total.items(), key=lambda t: t[1])[0]
+            print("Most frequent letter: " + max_letter)
+</code></pre>
+<p>為了在文件上運行這個流水線，我們必須首先按行讀取文件。之後，將結果發送給<code>count_letters</code>，最後發送給<code>sum_dictionaries</code>。我們可以服用<code>read</code>協程來讀取文件中的行。</p>
+<pre><code class="language-py">&gt;&gt;&gt; s = sum_dictionaries()
+&gt;&gt;&gt; s.__next__()
+&gt;&gt;&gt; c = count_letters(s)
+&gt;&gt;&gt; c.__next__()
+&gt;&gt;&gt; read(text, c)
+Most frequent letter: n
+</code></pre>
+<h3 id="533-多任務"><a class="header" href="#533-多任務">5.3.3 多任務</a></h3>
+<p>生產者或過濾器並不受限於唯一的下游。它可以擁有多個協程作為它的下游，並使用<code>send()</code>向它們發送數據。例如，下面是<code>read</code>的一個版本，向多個下游發送字符串中的單詞：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def read_to_many(text, coroutines):
+        for word in text.split():
+            for coroutine in coroutines:
+                coroutine.send(word)
+        for coroutine in coroutines:
+            coroutine.close()
+</code></pre>
+<p>我們可以使用它來檢測多個單詞中的相同文本：</p>
+<pre><code class="language-py">&gt;&gt;&gt; m = match("mend")
+&gt;&gt;&gt; m.__next__()
+Looking for mend
+&gt;&gt;&gt; p = match("pe")
+&gt;&gt;&gt; p.__next__()
+Looking for pe
+&gt;&gt;&gt; read_to_many(text, [m, p])
+Commending
+spending
+people
+pending
+=== Done ===
+=== Done ===
+</code></pre>
+<p>首先，<code>read_to_many</code>在<code>m</code>上調用了<code>send(word)</code>。這個協程正在等待循環中的<code>text = (yield)</code>，之後打印出所發現的匹配，並且等待下一個<code>send</code>。之後執行流返回到了<code>read_to_many</code>，它向<code>p</code>發送相同的行。所以，<code>text</code>中的單詞會按照順序打印出來。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="5.2.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="5.2.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

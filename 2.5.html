@@ -1,0 +1,537 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>2.5 面向對象編程 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="25-面向對象編程"><a class="header" href="#25-面向對象編程">2.5 面向對象編程</a></h1>
+<blockquote>
+<p>來源：<a href="http://www-inst.eecs.berkeley.edu/~cs61a/sp12/book/objects.html#object-oriented-programming">2.5   Object-Oriented Programming</a></p>
+</blockquote>
+<blockquote>
+<p>譯者：<a href="https://github.com/wizardforcel">飛龍</a></p>
+</blockquote>
+<blockquote>
+<p>協議：<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</blockquote>
+<p>面向對象編程（OOP）是一種用於組織程序的方法，它組合了這一章引入的許多概念。就像抽象數據類型那樣，對象創建了數據使用和實現之間的抽象界限。類似消息傳遞中的分發字典，對象響應行為請求。就像可變的數據結構，對象擁有局部狀態，並且不能直接從全局環境訪問。Python 對象系統提供了新的語法，更易於為組織程序實現所有這些實用的技巧。</p>
+<p>但是對象系統不僅僅提供了便利；它也為程序設計添加了新的隱喻，其中程序中的幾個部分彼此交互。每個對象將局部狀態和行為綁定，以一種方式在數據抽象背後隱藏二者的複雜性。我們的約束程序的例子通過在約束和連接器之前傳遞消息，產生了這種隱喻。Python 對象系統使用新的途徑擴展了這種隱喻，來表達程序的不同部分如何互相關聯，以及互相通信。對象不僅僅會傳遞消息，還會和其它相同類型的對象共享行為，以及從相關的類型那裡繼承特性。</p>
+<p>面向對象編程的範式使用自己的詞彙來強化對象隱喻。我們已經看到了，對象是擁有方法和屬性的數據值，可以通過點運算符來訪問。每個對象都擁有一個類型，叫做類。Python 中可以定義新的類，就像定義函數那樣。</p>
+<h2 id="251-對象和類"><a class="header" href="#251-對象和類">2.5.1 對象和類</a></h2>
+<p>類可以用作所有類型為該類的對象的模板。每個對象都是某個特定類的實例。我們目前使用的對象都擁有內建類型，但是我們可以定義新的類，就像定義函數那樣。類的定義規定了在該類的對象之間共享的屬性和方法。我們會通過重新觀察銀行賬戶的例子，來介紹類的語句。</p>
+<p>在介紹局部狀態時，我們看到，銀行賬戶可以自然地建模為擁有<code>balance</code>的可變值。銀行賬戶對象應該擁有<code>withdraw</code>方法，在可用的情況下，它會更新賬戶餘額，並返回所請求的金額。我們希望添加一些額外的行為來完善賬戶抽象：銀行賬戶應該能夠返回它的當前餘額，返回賬戶持有者的名稱，以及接受存款。</p>
+<p><code>Account</code>類允許我們創建銀行賬戶的多個實例。創建新對象實例的動作被稱為實例化該類。Python 中實例化某個類的語法類似於函數的調用語句。這裡，我們使用參數<code>'Jim'</code>（賬戶持有者的名稱）來調用<code>Account</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; a = Account('Jim')
+</code></pre>
+<p>對象的屬性是和對象關聯的名值對，它可以通過點運算符來訪問。屬性特定於具體的對象，而不是類的所有對象，也叫做實例屬性。每個<code>Account</code>對象都擁有自己的餘額和賬戶持有者名稱，它們是實例屬性的一個例子。在更寬泛的編程社群中，實例屬性可能也叫做字段、屬性或者實例變量。</p>
+<pre><code class="language-py">&gt;&gt;&gt; a.holder
+'Jim'
+&gt;&gt;&gt; a.balance
+0
+</code></pre>
+<p>操作對象或執行對象特定計算的函數叫做方法。方法的副作用和返回值可能依賴或改變對象的其它屬性。例如，<code>deposit</code>是<code>Account</code>對象<code>a</code>上的方法。它接受一個參數，即需要存入的金額，修改對象的<code>balance</code>屬性，並返回產生的餘額。</p>
+<pre><code class="language-py">&gt;&gt;&gt; a.deposit(15)
+15
+</code></pre>
+<p>在 OOP 中，我們說方法可以在特定對象上調用。作為調用<code>withdraw</code>方法的結果，要麼取錢成功，餘額減少並返回，要麼請求被拒絕，賬戶打印出錯誤信息。</p>
+<pre><code class="language-py">&gt;&gt;&gt; a.withdraw(10)  # The withdraw method returns the balance after withdrawal
+5
+&gt;&gt;&gt; a.balance       # The balance attribute has changed
+5
+&gt;&gt;&gt; a.withdraw(10)
+'Insufficient funds'
+</code></pre>
+<p>像上面展示的那樣，方法的行為取決於對象屬性的改變。兩次以相同參數對<code>withdraw</code>的調用返回了不同的結果。</p>
+<h2 id="252-類的定義"><a class="header" href="#252-類的定義">2.5.2 類的定義</a></h2>
+<p>用戶定義的類由<code>class</code>語句創建，它只包含單個子句。類的語句定義了類的名稱和基類（會在繼承那一節討論），之後包含了定義類屬性的語句組：</p>
+<pre><code class="language-py">class &lt;name&gt;(&lt;base class&gt;):
+    &lt;suite&gt;
+</code></pre>
+<p>當類的語句被執行時，新的類會被創建，並且在當前環境第一幀綁定到<code>&lt;name&gt;</code>上。之後會執行語句組。任何名稱都會在<code>class</code>語句的<code>&lt;suite&gt;</code>中綁定，通過<code>def</code>或賦值語句，創建或修改類的屬性。</p>
+<p>類通常圍繞實例屬性來組織，實例屬性是名值對，不和類本身關聯但和類的每個對象關聯。通過為實例化新對象定義方法，類規定了它的對象的實例屬性。</p>
+<p><code>class</code>語句的<code>&lt;suite&gt;</code>部分包含<code>def</code>語句，它們為該類的對象定義了新的方法。用於實例化對象的方法在 Python 中擁有特殊的名稱，<code>__init__</code>（<code>init</code>兩邊分別有兩個下劃線），它叫做類的構造器。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Account(object):
+        def __init__(self, account_holder):
+            self.balance = 0
+            self.holder = account_holder
+</code></pre>
+<p><code>Account</code>的<code>__init__</code>方法有兩個形參。第一個是<code>self</code>，綁定到新創建的<code>Account</code>對象上。第二個參數，<code>account_holder</code>，在被調用來實例化的時候，綁定到傳給該類的參數上。</p>
+<p>構造器將實例屬性名稱<code>balance</code>與<code>0</code>綁定。它也將屬性名稱<code>holder</code>綁定到<code>account_holder</code>上。形參<code>account_holder</code>是<code>__init__</code>方法的局部名稱。另一方面，通過最後一個賦值語句綁定的名稱<code>holder</code>是一直存在的，因為它使用點運算符被存儲為<code>self</code>的屬性。</p>
+<p>定義了<code>Account</code>類之後，我們就可以實例化它：</p>
+<pre><code class="language-py">&gt;&gt;&gt; a = Account('Jim')
+</code></pre>
+<p>這個對<code>Account</code>類的“調用”創建了新的對象，它是<code>Account</code>的實例，之後以兩個參數調用了構造函數<code>__init__</code>：新創建的對象和字符串<code>'Jim'</code>。按照慣例，我們使用名稱<code>self</code>來命名構造器的第一個參數，因為它綁定到了被實例化的對象上。這個慣例在幾乎所有 Python 代碼中都適用。</p>
+<p>現在，我們可以使用點運算符來訪問對象的<code>balance</code>和<code>holder</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; a.balance
+0
+&gt;&gt;&gt; a.holder
+'Jim'
+</code></pre>
+<p>**身份。**每個新的賬戶實例都有自己的餘額屬性，它的值獨立於相同類的其它對象。</p>
+<pre><code class="language-py">&gt;&gt;&gt; b = Account('Jack')
+&gt;&gt;&gt; b.balance = 200
+&gt;&gt;&gt; [acc.balance for acc in (a, b)]
+[0, 200]
+</code></pre>
+<p>為了強化這種隔離，每個用戶定義類的實例對象都有個獨特的身份。對象身份使用<code>is</code>和<code>is not</code>運算符來比較。</p>
+<pre><code class="language-py">&gt;&gt;&gt; a is a
+True
+&gt;&gt;&gt; a is not b
+True
+</code></pre>
+<p>雖然由同一個調用來構造，綁定到<code>a</code>和<code>b</code>的對象並不相同。通常，使用賦值將對象綁定到新名稱並不會創建新的對象。</p>
+<pre><code class="language-py">&gt;&gt;&gt; c = a
+&gt;&gt;&gt; c is a
+True
+</code></pre>
+<p>用戶定義類的新對象只在類（比如<code>Account</code>）使用調用表達式被實例化的時候創建。</p>
+<p>**方法。**對象方法也由<code>class</code>語句組中的<code>def</code>語句定義。下面，<code>deposit</code>和<code>withdraw</code>都被定義為<code>Account</code>類的對象上的方法：</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Account(object):
+        def __init__(self, account_holder):
+            self.balance = 0
+            self.holder = account_holder
+        def deposit(self, amount):
+            self.balance = self.balance + amount
+            return self.balance
+        def withdraw(self, amount):
+            if amount &gt; self.balance:
+                return 'Insufficient funds'
+            self.balance = self.balance - amount
+            return self.balance
+</code></pre>
+<p>雖然方法定義和函數定義在聲明方式上並沒有區別，方法定義有不同的效果。由<code>class</code>語句中的<code>def</code>語句創建的函數值綁定到了聲明的名稱上，但是隻在類的局部綁定為一個屬性。這個值可以使用點運算符在類的實例上作為方法來調用。</p>
+<p>每個方法定義同樣包含特殊的首個參數<code>self</code>，它綁定到方法所調用的對象上。例如，讓我們假設<code>deposit</code>在特定的<code>Account</code>對象上調用，並且傳遞了一個對象值：要存入的金額。對象本身綁定到了<code>self</code>上，而參數綁定到了<code>amount</code>上。所有被調用的方法能夠通過<code>self</code>參數來訪問對象，所以它們可以訪問並操作對象的狀態。</p>
+<p>為了調用這些方法，我們再次使用點運算符，就像下面這樣：</p>
+<pre><code class="language-py">&gt;&gt;&gt; tom_account = Account('Tom')
+&gt;&gt;&gt; tom_account.deposit(100)
+100
+&gt;&gt;&gt; tom_account.withdraw(90)
+10
+&gt;&gt;&gt; tom_account.withdraw(90)
+'Insufficient funds'
+&gt;&gt;&gt; tom_account.holder
+'Tom'
+</code></pre>
+<p>當一個方法通過點運算符調用時，對象本身（這個例子中綁定到了<code>tom_account</code>）起到了雙重作用。首先，它決定了<code>withdraw</code>意味著哪個名稱；<code>withdraw</code>並不是環境中的名稱，而是<code>Account</code>類局部的名稱。其次，當<code>withdraw</code>方法調用時，它綁定到了第一個參數<code>self</code>上。求解點運算符的詳細過程會在下一節中展示。</p>
+<h2 id="253-消息傳遞和點表達式"><a class="header" href="#253-消息傳遞和點表達式">2.5.3 消息傳遞和點表達式</a></h2>
+<p>方法定義在類中，而實例屬性通常在構造器中賦值，二者都是面向對象編程的基本元素。這兩個概念很大程度上類似於數據值的消息傳遞實現中的分發字典。對象使用點運算符接受消息，但是消息並不是任意的、值為字符串的鍵，而是類的局部名稱。對象也擁有具名的局部狀態值（實例屬性），但是這個狀態可以使用點運算符訪問和操作，並不需要在實現中使用<code>nonlocal</code>語句。</p>
+<p>消息傳遞的核心概念，就是數據值應該通過響應消息而擁有行為，這些消息和它們所表示的抽象類型相關。點運算符是 Python 的語法特徵，它形成了消息傳遞的隱喻。使用帶有內建對象系統語言的優點是，消息傳遞能夠和其它語言特性，例如賦值語句無縫對接。我們並不需要不同的消息來“獲取”和“設置”關聯到局部屬性名稱的值；語言的語法允許我們直接使用消息名稱。</p>
+<p>**點表達式。**類似<code>tom_account.deposit</code>的代碼片段叫做點表達式。點表達式包含一個表達式，一個點和一個名稱：</p>
+<pre><code>&lt;expression&gt; . &lt;name&gt;
+</code></pre>
+<p><code>&lt;expression&gt;</code>可為任意的 Python 有效表達式，但是<code>&lt;name&gt;</code>必須是個簡單的名稱（而不是求值為<code>name</code>的表達式）。點表達式會使用提供的<code>&lt;name&gt;</code>，對值為<code>&lt;expression&gt;</code>的對象求出屬性的值。</p>
+<p>內建的函數<code>getattr</code>也會按名稱返回對象的屬性。它是等價於點運算符的函數。使用<code>getattr</code>，我們就能使用字符串來查找某個屬性，就像分發字典那樣：</p>
+<pre><code class="language-py">&gt;&gt;&gt; getattr(tom_account, 'balance')
+10
+</code></pre>
+<p>我們也可以使用<code>hasattr</code>測試對象是否擁有某個具名屬性：</p>
+<pre><code class="language-py">&gt;&gt;&gt; hasattr(tom_account, 'deposit')
+True
+</code></pre>
+<p>對象的屬性包含所有實例屬性，以及所有定義在類中的屬性（包括方法）。方法是需要特別處理的類的屬性。</p>
+<p>**方法和函數。**當一個方法在對象上調用時，對象隱式地作為第一個參數傳遞給方法。也就是說，點運算符左邊值為<code>&lt;expression&gt;</code>的對象，會自動傳給點運算符右邊的方法，作為第一個參數。所以，對象綁定到了參數<code>self</code>上。</p>
+<p>為了自動實現<code>self</code>的綁定，Python 區分函數和綁定方法。我們已經在這門課的開始創建了前者，而後者在方法調用時將對象和函數組合到一起。綁定方法的值已經將第一個函數關聯到所調用的實例，當方法調用時實例會被命名為<code>self</code>。</p>
+<p>通過在點運算符的返回值上調用<code>type</code>，我們可以在交互式解釋器中看到它們的差異。作為類的屬性，方法只是個函數，但是作為實例屬性，它是綁定方法：</p>
+<pre><code class="language-py">&gt;&gt;&gt; type(Account.deposit)
+&lt;class 'function'&gt;
+&gt;&gt;&gt; type(tom_account.deposit)
+&lt;class 'method'&gt;
+</code></pre>
+<p>這兩個結果的唯一不同點是，前者是個標準的二元函數，帶有參數<code>self</code>和<code>amount</code>。後者是一元方法，當方法被調用時，名稱<code>self</code>自動綁定到了名為<code>tom_account</code>的對象上，而名稱<code>amount</code>會被綁定到傳遞給方法的參數上。這兩個值，無論函數值或綁定方法的值，都和相同的<code>deposit</code>函數體所關聯。</p>
+<p>我們可以以兩種方式調用<code>deposit</code>：作為函數或作為綁定方法。在前者的例子中，我們必須為<code>self</code>參數顯式提供實參。而對於後者，<code>self</code>參數已經自動綁定了。</p>
+<pre><code class="language-py">&gt;&gt;&gt; Account.deposit(tom_account, 1001)  # The deposit function requires 2 arguments
+1011
+&gt;&gt;&gt; tom_account.deposit(1000)           # The deposit method takes 1 argument
+2011
+</code></pre>
+<p>函數<code>getattr</code>的表現就像運算符那樣：它的第一個參數是對象，而第二個參數（名稱）是定義在類中的方法。之後，<code>getattr</code>返回綁定方法的值。另一方面，如果第一個參數是個類，<code>getattr</code>會直接返回屬性值，它僅僅是個函數。</p>
+<p>**實踐指南：命名慣例。**類名稱通常以首字母大寫來編寫（也叫作駝峰拼寫法，因為名稱中間的大寫字母像駝峰）。方法名稱遵循函數命名的慣例，使用以下劃線分隔的小寫字母。</p>
+<p>有的時候，有些實例變量和方法的維護和對象的一致性相關，我們不想讓用戶看到或使用它們。它們並不是由類定義的一部分抽象，而是一部分實現。Python 的慣例規定，如果屬性名稱以下劃線開始，它只能在方法或類中訪問，而不能被類的用戶訪問。</p>
+<h2 id="254-類屬性"><a class="header" href="#254-類屬性">2.5.4 類屬性</a></h2>
+<p>有些屬性值在特定類的所有對象之間共享。這樣的屬性關聯到類本身，而不是類的任何獨立實例。例如，讓我們假設銀行以固定的利率對餘額支付利息。這個利率可能會改變，但是它是在所有賬戶中共享的單一值。</p>
+<p>類屬性由<code>class</code>語句組中的賦值語句創建，位於任何方法定義之外。在更寬泛的開發者社群中，類屬性也被叫做類變量或靜態變量。下面的類語句以名稱<code>interest</code>為<code>Account</code>創建了類屬性。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Account(object):
+        interest = 0.02            # A class attribute
+        def __init__(self, account_holder):
+            self.balance = 0
+            self.holder = account_holder
+        # Additional methods would be defined here
+</code></pre>
+<p>這個屬性仍舊可以通過類的任何實例來訪問。</p>
+<pre><code class="language-py">&gt;&gt;&gt; tom_account = Account('Tom')
+&gt;&gt;&gt; jim_account = Account('Jim')
+&gt;&gt;&gt; tom_account.interest
+0.02
+&gt;&gt;&gt; jim_account.interest
+0.02
+</code></pre>
+<p>但是，對類屬性的單一賦值語句會改變所有該類實例上的屬性值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; Account.interest = 0.04
+&gt;&gt;&gt; tom_account.interest
+0.04
+&gt;&gt;&gt; jim_account.interest
+0.04
+</code></pre>
+<p>**屬性名稱。**我們已經在我們的對象系統中引入了足夠的複雜性，我們需要規定名稱如何解析為特定的屬性。畢竟，我們可以輕易擁有同名的類屬性和實例屬性。</p>
+<p>像我們看到的那樣，點運算符由表達式、點和名稱組成：</p>
+<pre><code>&lt;expression&gt; . &lt;name&gt;
+</code></pre>
+<p>為了求解點表達式：</p>
+<ol>
+<li>求出點左邊的<code>&lt;expression&gt;</code>，會產生點運算符的對象。</li>
+<li><code>&lt;name&gt;</code>會和對象的實例屬性匹配；如果該名稱的屬性存在，會返回它的值。</li>
+<li>如果<code>&lt;name&gt;</code>不存在於實例屬性，那麼會在類中查找<code>&lt;name&gt;</code>，這會產生類的屬性值。</li>
+<li>這個值會被返回，如果它是個函數，則會返回綁定方法。</li>
+</ol>
+<p>在這個求值過程中，實例屬性在類的屬性之前查找，就像局部名稱具有高於全局的優先級。定義在類中的方法，在求值過程的第三步綁定到了點運算符的對象上。在類中查找名稱的過程有額外的差異，在我們引入類繼承的時候就會出現。</p>
+<p>**賦值。**所有包含點運算符的賦值語句都會作用於右邊的對象。如果對象是個實例，那麼賦值就會設置實例屬性。如果對象是個類，那麼賦值會設置類屬性。作為這條規則的結果，對對象屬性的賦值不能影響類的屬性。下面的例子展示了這個區別。</p>
+<p>如果我們向賬戶實例的具名屬性<code>interest</code>賦值，我們會創建屬性的新實例，它和現有的類屬性具有相同名稱。</p>
+<pre><code class="language-py">&gt;&gt;&gt; jim_account.interest = 0.08
+</code></pre>
+<p>這個屬性值會通過點運算符返回：</p>
+<pre><code class="language-py">&gt;&gt;&gt; jim_account.interest
+0.08
+</code></pre>
+<p>但是，類屬性<code>interest</code>會保持為原始值，它可以通過所有其他賬戶返回。</p>
+<pre><code class="language-py">&gt;&gt;&gt; tom_account.interest
+0.04
+</code></pre>
+<p>類屬性<code>interest</code>的改動會影響<code>tom_account</code>，但是<code>jim_account</code>的實例屬性不受影響。</p>
+<pre><code class="language-py">&gt;&gt;&gt; Account.interest = 0.05  # changing the class attribute
+&gt;&gt;&gt; tom_account.interest     # changes instances without like-named instance attributes
+0.05
+&gt;&gt;&gt; jim_account.interest     # but the existing instance attribute is unaffected
+0.08
+</code></pre>
+<h2 id="255-繼承"><a class="header" href="#255-繼承">2.5.5 繼承</a></h2>
+<p>在使用 OOP 範式時，我們通常會發現，不同的抽象數據結構是相關的。特別是，我們發現相似的類在特化的程度上有區別。兩個類可能擁有相似的屬性，但是一個表示另一個的特殊情況。</p>
+<p>例如，我們可能希望實現一個活期賬戶，它不同於標準的賬戶。活期賬戶對每筆取款都收取額外的 $1，並且具有較低的利率。這裡，我們演示上述行為：</p>
+<pre><code class="language-py">&gt;&gt;&gt; ch = CheckingAccount('Tom')
+&gt;&gt;&gt; ch.interest     # Lower interest rate for checking accounts
+0.01
+&gt;&gt;&gt; ch.deposit(20)  # Deposits are the same
+20
+&gt;&gt;&gt; ch.withdraw(5)  # withdrawals decrease balance by an extra charge
+14
+</code></pre>
+<p><code>CheckingAccount</code>是<code>Account</code>的特化。在 OOP 的術語中，通用的賬戶會作為<code>CheckingAccount</code>的基類，而<code>CheckingAccount</code>是<code>Account</code>的子類（術語“父類”和“超類”通常等同於“基類”，而“派生類”通常等同於“子類”）。</p>
+<p>子類繼承了基類的屬性，但是可能覆蓋特定屬性，包括特定的方法。使用繼承，我們只需要關注基類和子類之間有什麼不同。任何我們在子類未指定的東西會自動假設和基類中相同。</p>
+<p>繼承也在對象隱喻中有重要作用，不僅僅是一種實用的組織方式。繼承意味著在類之間表達“is-a”關係，它和“has-a”關係相反。活期賬戶是（is-a）一種特殊類型的賬戶，所以讓<code>CheckingAccount</code>繼承<code>Account</code>是繼承的合理使用。另一方面，銀行擁有（has-a）所管理的銀行賬戶的列表，所以二者都不應繼承另一個。反之，賬戶對象的列表應該自然地表現為銀行賬戶的實例屬性。</p>
+<h2 id="256-使用繼承"><a class="header" href="#256-使用繼承">2.5.6 使用繼承</a></h2>
+<p>我們通過將基類放置到類名稱後面的圓括號內來指定繼承。首先，我們提供<code>Account</code>類的完整實現，也包含類和方法的文檔字符串。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Account(object):
+        """A bank account that has a non-negative balance."""
+        interest = 0.02
+        def __init__(self, account_holder):
+            self.balance = 0
+            self.holder = account_holder
+        def deposit(self, amount):
+            """Increase the account balance by amount and return the new balance."""
+            self.balance = self.balance + amount
+            return self.balance
+        def withdraw(self, amount):
+            """Decrease the account balance by amount and return the new balance."""
+            if amount &gt; self.balance:
+                return 'Insufficient funds'
+            self.balance = self.balance - amount
+            return self.balance
+</code></pre>
+<p><code>CheckingAccount</code>的完整實現在下面：</p>
+<pre><code class="language-py">&gt;&gt;&gt; class CheckingAccount(Account):
+        """A bank account that charges for withdrawals."""
+        withdraw_charge = 1
+        interest = 0.01
+        def withdraw(self, amount):
+            return Account.withdraw(self, amount + self.withdraw_charge)
+</code></pre>
+<p>這裡，我們引入了類屬性<code>withdraw_charge</code>，它特定於<code>CheckingAccount</code>類。我們將一個更低的值賦給<code>interest</code>屬性。我們也定義了新的<code>withdraw</code>方法來覆蓋定義在<code>Account</code>對象中的行為。類語句組中沒有更多的語句，所有其它行為都從基類<code>Account</code>中繼承。</p>
+<pre><code class="language-py">&gt;&gt;&gt; checking = CheckingAccount('Sam')
+&gt;&gt;&gt; checking.deposit(10)
+10
+&gt;&gt;&gt; checking.withdraw(5)
+4
+&gt;&gt;&gt; checking.interest
+0.01
+</code></pre>
+<p><code>checking.deposit</code>表達式是用於存款的綁定方法，它定義在<code>Account</code>類中，當 Python 解析點表達式中的名稱時，實例上並沒有這個屬性，它會在類中查找該名稱。實際上，在類中“查找名稱”的行為會在原始對象的類的繼承鏈中的每個基類中查找。我們可以遞歸定義這個過程，為了在類中查找名稱：</p>
+<ol>
+<li>如果類中有帶有這個名稱的屬性，返回屬性值。</li>
+<li>否則，如果有基類的話，在基類中查找該名稱。</li>
+</ol>
+<p>在<code>deposit</code>中，Python 會首先在實例中查找名稱，之後在<code>CheckingAccount</code>類中。最後，它會在<code>Account</code>中查找，這裡是<code>deposit</code>定義的地方。根據我們對點運算符的求值規則，由於<code>deposit</code>是在<code>checking</code>實例的類中查找到的函數，點運算符求值為綁定方法。這個方法以參數<code>10</code>調用，這會以綁定到<code>checking</code>對象的<code>self</code>和綁定到<code>10</code>的<code>amount</code>調用<code>deposit</code>方法。</p>
+<p>對象的類會始終保持不變。即使<code>deposit</code>方法在<code>Account</code>類中找到，<code>deposit</code>以綁定到<code>CheckingAccount</code>實例的<code>self</code>調用，而不是<code>Account</code>的實例。</p>
+<blockquote>
+<p>譯者注：<code>CheckingAccount</code>的實例也是<code>Account</code>的實例，這個說法是有問題的。</p>
+</blockquote>
+<p>**調用祖先。**被覆蓋的屬性仍然可以通過類對象來訪問。例如，我們可以通過以包含<code>withdraw_charge</code>的參數調用<code>Account</code>的<code>withdraw</code>方法，來實現<code>CheckingAccount</code>的<code>withdraw</code>方法。</p>
+<p>要注意我們調用<code>self.withdraw_charge</code>而不是等價的<code>CheckingAccount.withdraw_charge</code>。前者的好處就是繼承自<code>CheckingAccount</code>的類可能會覆蓋支取費用。如果是這樣的話，我們希望我們的<code>withdraw</code>實現使用新的值而不是舊的值。</p>
+<h2 id="257-多重繼承"><a class="header" href="#257-多重繼承">2.5.7 多重繼承</a></h2>
+<p>Python 支持子類從多個基類繼承屬性的概念，這是一種叫做多重繼承的語言特性。</p>
+<p>假設我們從<code>Account</code>繼承了<code>SavingsAccount</code>，每次存錢的時候向客戶收取一筆小費用。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class SavingsAccount(Account):
+        deposit_charge = 2
+        def deposit(self, amount):
+            return Account.deposit(self, amount - self.deposit_charge)
+</code></pre>
+<p>之後，一個聰明的總經理設想了<code>AsSeenOnTVAccount</code>，它擁有<code>CheckingAccount</code>和<code>SavingsAccount</code>的最佳特性：支取和存入的費用，以及較低的利率。它將儲蓄賬戶和活期存款賬戶合二為一！“如果我們構建了它”，總經理解釋道，“一些人會註冊並支付所有這些費用。甚至我們會給他們一美元。”</p>
+<pre><code class="language-py">&gt;&gt;&gt; class AsSeenOnTVAccount(CheckingAccount, SavingsAccount):
+        def __init__(self, account_holder):
+            self.holder = account_holder
+            self.balance = 1           # A free dollar!
+</code></pre>
+<p>實際上，這個實現就完整了。存款和取款都需要費用，使用了定義在<code>CheckingAccount</code>和<code>SavingsAccount</code>中的相應函數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; such_a_deal = AsSeenOnTVAccount("John")
+&gt;&gt;&gt; such_a_deal.balance
+1
+&gt;&gt;&gt; such_a_deal.deposit(20)            # $2 fee from SavingsAccount.deposit
+19
+&gt;&gt;&gt; such_a_deal.withdraw(5)            # $1 fee from CheckingAccount.withdraw
+13
+</code></pre>
+<p>就像預期那樣，沒有歧義的引用會正確解析：</p>
+<pre><code class="language-py">&gt;&gt;&gt; such_a_deal.deposit_charge
+2
+&gt;&gt;&gt; such_a_deal.withdraw_charge
+1
+</code></pre>
+<p>但是如果引用有歧義呢，比如<code>withdraw</code>方法的引用，它定義在<code>Account</code>和<code>CheckingAccount</code>中？下面的圖展示了<code>AsSeenOnTVAccount</code>類的繼承圖。每個箭頭都從子類指向基類。</p>
+<p><img src="img/multiple_inheritance.png" alt="" /></p>
+<p>對於像這樣的簡單“菱形”，Python 從左到右解析名稱，之後向上。這個例子中，Python 按下列順序檢查名稱，直到找到了具有該名稱的屬性：</p>
+<pre><code>AsSeenOnTVAccount, CheckingAccount, SavingsAccount, Account, object
+</code></pre>
+<p>繼承順序的問題沒有正確的解法，因為我們可能會給某個派生類高於其他類的優先級。但是，任何支持多重繼承的編程語言必須始終選擇同一個順序，便於語言的用戶預測程序的行為。</p>
+<p>**擴展閱讀。**Python 使用一種叫做 C3 Method Resolution Ordering 的遞歸算法來解析名稱。任何類的方法解析順序都使用所有類上的<code>mro</code>方法來查詢。</p>
+<pre><code class="language-py">&gt;&gt;&gt; [c.__name__ for c in AsSeenOnTVAccount.mro()]
+['AsSeenOnTVAccount', 'CheckingAccount', 'SavingsAccount', 'Account', 'object']
+</code></pre>
+<p>這個用於查詢方法解析順序的算法並不是這門課的主題，但是 Python 的原作者使用一篇<a href="http://python-history.blogspot.com/2010/06/method-resolution-order.html">原文章的引用</a>來描述它。</p>
+<h2 id="258-對象的作用"><a class="header" href="#258-對象的作用">2.5.8 對象的作用</a></h2>
+<p>Python 對象系統為使數據抽象和消息傳遞更加便捷和靈活而設計。類、方法、繼承和點運算符的特化語法都可以讓我們在程序中形成對象隱喻，它能夠提升我們組織大型程序的能力。</p>
+<p>特別是，我們希望我們的對象系統在不同層面上促進關注分離。每個程序中的對象都封裝和管理程序狀態的一部分，每個類語句都定義了一些函數，它們實現了程序總體邏輯的一部分。抽象界限強制了大型程序不同層面之間的邊界。</p>
+<p>面向對象編程適合於對系統建模，這些系統擁有相互分離並交互的部分。例如，不同用戶在社交網絡中互動，不同角色在遊戲中互動，以及不同圖形在物理模擬中互動。在表現這種系統的時候，程序中的對象通常自然地映射為被建模系統中的對象，類用於表現它們的類型和關係。</p>
+<p>另一方面，類可能不會提供用於實現特定的抽象的最佳機制。函數式抽象提供了更加自然的隱喻，用於表現輸入和輸出的關係。一個人不應該強迫自己把程序中的每個細微的邏輯都塞到類裡面，尤其是當定義獨立函數來操作數據變得十分自然的時候。函數也強制了關注分離。</p>
+<p>類似 Python 的多範式語言允許程序員為合適的問題匹配合適的範式。為了簡化程序，或使程序模塊化，確定何時引入新的類，而不是新的函數，是軟件工程中的重要設計技巧，這需要仔細關注。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="2.4.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="2.6.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="2.4.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="2.6.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>3.3 遞歸數據結構 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="33-遞歸數據結構"><a class="header" href="#33-遞歸數據結構">3.3 遞歸數據結構</a></h1>
+<blockquote>
+<p>來源：<a href="http://www-inst.eecs.berkeley.edu/~cs61a/sp12/book/interpretation.html#recursive-data-structures">3.3   Recursive Data Structures</a></p>
+</blockquote>
+<blockquote>
+<p>譯者：<a href="https://github.com/wizardforcel">飛龍</a></p>
+</blockquote>
+<blockquote>
+<p>協議：<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</blockquote>
+<p>在第二章中，我們引入了偶對的概念，作為一種將兩個對象結合為一個對象的機制。我們展示了偶對可以使用內建元素來實現。偶對的封閉性表明偶對的每個元素本身都可以為偶對。</p>
+<p>這種封閉性允許我們實現遞歸列表的數據抽象，它是我們的第一種序列類型。遞歸列表可以使用遞歸函數最為自然地操作，就像它們的名稱和結構表示的那樣。在這一節中，我們會討論操作遞歸列表和其它遞歸結構的自定義的函數。</p>
+<h2 id="331-處理遞歸列表"><a class="header" href="#331-處理遞歸列表">3.3.1 處理遞歸列表</a></h2>
+<p>遞歸列表結構將列表表示為首個元素和列表的剩餘部分的組合。我們之前使用函數實現了遞歸列表，但是現在我們可以使用類來重新實現。下面，長度（<code>__len__</code>）和元素選擇（<code>__getitem__</code>）被重寫來展示處理遞歸列表的典型模式。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Rlist(object):
+        """A recursive list consisting of a first element and the rest."""
+        class EmptyList(object):
+            def __len__(self):
+                return 0
+        empty = EmptyList()
+        def __init__(self, first, rest=empty):
+            self.first = first
+            self.rest = rest
+        def __repr__(self):
+            args = repr(self.first)
+            if self.rest is not Rlist.empty:
+                args += ', {0}'.format(repr(self.rest))
+            return 'Rlist({0})'.format(args)
+        def __len__(self):
+            return 1 + len(self.rest)
+        def __getitem__(self, i):
+            if i == 0:
+                return self.first
+            return self.rest[i-1]
+</code></pre>
+<p><code>__len__</code>和<code>__getitem__</code>的定義實際上是遞歸的，雖然不是那麼明顯。Python 內建函數<code>len</code>在自定義對象的參數上調用時會尋找叫做<code>__len__</code>的方法。與之類似，下標運算符會尋找叫做<code>__getitem__</code>的方法。於是，這些定義最後會調用對象自身。剩餘部分上的遞歸調用是遞歸列表處理的普遍模式。這個遞歸列表的類定義與 Python 的內建序列和打印操作能夠合理交互。</p>
+<pre><code class="language-py">&gt;&gt;&gt; s = Rlist(1, Rlist(2, Rlist(3)))
+&gt;&gt;&gt; s.rest
+Rlist(2, Rlist(3))
+&gt;&gt;&gt; len(s)
+3
+&gt;&gt;&gt; s[1]
+2
+</code></pre>
+<p>創建新列表的操作能夠直接使用遞歸來表示。例如，我們可以定義<code>extend_rlist</code>函數，它接受兩個遞歸列表作為參數並將二者的元素組合到新列表中。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def extend_rlist(s1, s2):
+        if s1 is Rlist.empty:
+            return s2
+        return Rlist(s1.first, extend_rlist(s1.rest, s2))
+&gt;&gt;&gt; extend_rlist(s.rest, s)
+Rlist(2, Rlist(3, Rlist(1, Rlist(2, Rlist(3)))))
+</code></pre>
+<p>與之類似，在遞歸列表上映射函數展示了相似的模式：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def map_rlist(s, fn):
+        if s is Rlist.empty:
+            return s
+        return Rlist(fn(s.first), map_rlist(s.rest, fn))
+&gt;&gt;&gt; map_rlist(s, square)
+Rlist(1, Rlist(4, Rlist(9)))
+</code></pre>
+<p>過濾操作包括額外的條件語句，但是也擁有相似的遞歸結構。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def filter_rlist(s, fn):
+        if s is Rlist.empty:
+            return s
+        rest = filter_rlist(s.rest, fn)
+        if fn(s.first):
+            return Rlist(s.first, rest)
+        return rest
+&gt;&gt;&gt; filter_rlist(s, lambda x: x % 2 == 1)
+Rlist(1, Rlist(3))
+</code></pre>
+<p>列表操作的遞歸實現通常不需要局部賦值或者<code>while</code>語句。反之，遞歸列表可以作為函數調用的結果來拆分和構造。所以，它們擁有步驟數量和所需空間的線性增長度。</p>
+<h2 id="332-層次結構"><a class="header" href="#332-層次結構">3.3.2 層次結構</a></h2>
+<p>層次結構產生於數據的封閉特性，例如，元組可以包含其它元組。考慮這個數值<code>1</code>到<code>4</code>的嵌套表示。</p>
+<pre><code class="language-py">&gt;&gt;&gt; ((1, 2), 3, 4)
+((1, 2), 3, 4)
+</code></pre>
+<p>這個元組是個長度為 3 的序列，它的第一個元素也是一個元組。這個嵌套結構的盒子和指針的圖示表明，它可以看做擁有四個葉子的樹，每個葉子都是一個數值。</p>
+<p><img src="img/tree.png" alt="" /></p>
+<p>在樹中，每個子樹本身都是一棵樹。作為基本條件，任何本身不是元組的元素都是一個簡單的樹，沒有任何枝幹。也就是說，所有數值都是樹，就像在偶對<code>(1, 2)</code>和整個結構中那樣。</p>
+<p>遞歸是用於處理樹形結構的自然工具，因為我們通常可以將樹的操作降至枝幹的操作，它會相應產生枝幹的枝幹的操作，以此類推，直到我們到達了樹的葉子。例如，我們可以實現<code>count_leaves</code>函數，它返回樹的葉子總數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; t = ((1, 2), 3, 4)
+&gt;&gt;&gt; count_leaves(t)
+4
+&gt;&gt;&gt; big_tree = ((t, t), 5)
+&gt;&gt;&gt; big_tree
+((((1, 2), 3, 4), ((1, 2), 3, 4)), 5)
+&gt;&gt;&gt; count_leaves(big_tree)
+9
+</code></pre>
+<p>正如<code>map</code>是用於處理序列的強大工具，映射和遞歸一起為樹的操作提供了強大而通用的計算形式。例如，我們可以使用高階遞歸函數<code>map_tree </code>將樹的每個葉子平方，它的結構類似於<code>count_leaves</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def map_tree(tree, fn):
+        if type(tree) != tuple:
+            return fn(tree)
+        return tuple(map_tree(branch, fn) for branch in tree)
+&gt;&gt;&gt; map_tree(big_tree, square)
+((((1, 4), 9, 16), ((1, 4), 9, 16)), 25)
+</code></pre>
+<p>**內部值。**上面描述的樹只在葉子上存在值。另一個通用的樹形結構表示也在樹的內部節點上存在值。我們使用類來表示這種樹。</p>
+<pre><code class="language-py">&gt;&gt;&gt; class Tree(object):
+        def __init__(self, entry, left=None, right=None):
+            self.entry = entry
+            self.left = left
+            self.right = right
+        def __repr__(self):
+            args = repr(self.entry)
+            if self.left or self.right:
+                args += ', {0}, {1}'.format(repr(self.left), repr(self.right))
+            return 'Tree({0})'.format(args)
+</code></pre>
+<p>例如，<code>Tree</code>類可以為<code>fib</code>的遞歸實現表示表達式樹中計算的值。<code>fib</code>函數用於計算斐波那契數。下面的函數<code>fib_tree(n)</code>返回<code>Tree</code>，它將第 n 個斐波那契樹作為<code>entry</code>，並將所有之前計算出來的斐波那契數存入它的枝幹中。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def fib_tree(n):
+        """Return a Tree that represents a recursive Fibonacci calculation."""
+        if n == 1:
+            return Tree(0)
+        if n == 2:
+            return Tree(1)
+        left = fib_tree(n-2)
+        right = fib_tree(n-1)
+        return Tree(left.entry + right.entry, left, right)
+&gt;&gt;&gt; fib_tree(5)
+Tree(3, Tree(1, Tree(0), Tree(1)), Tree(2, Tree(1), Tree(1, Tree(0), Tree(1))))
+</code></pre>
+<p>這個例子表明，表達式樹可以使用樹形結構編程表示。嵌套表達式和樹形數據結構的聯繫，在我們這一章稍後對解釋器設計的討論中起到核心作用。</p>
+<h2 id="333-集合"><a class="header" href="#333-集合">3.3.3 集合</a></h2>
+<p>除了列表、元組和字典之外，Python 擁有第四種容器類型，叫做<code>set</code>。集合字面值遵循元素以花括號閉合的數學表示。重複的元素在構造中會移除。集合是無序容器，所以打印出來的順序可能和元素在集合字面值中的順序不同。</p>
+<pre><code class="language-py">&gt;&gt;&gt; s = {3, 2, 1, 4, 4}
+&gt;&gt;&gt; s
+{1, 2, 3, 4}
+</code></pre>
+<p>Python 的集合支持多種操作，包括成員測試、長度計算和標準的交集並集操作。</p>
+<pre><code class="language-py">&gt;&gt;&gt; 3 in s
+True
+&gt;&gt;&gt; len(s)
+4
+&gt;&gt;&gt; s.union({1, 5})
+{1, 2, 3, 4, 5}
+&gt;&gt;&gt; s.intersection({6, 5, 4, 3})
+{3, 4}
+</code></pre>
+<p>除了<code>union</code>和<code>intersection</code>，Python 的集合還支持多種其它操作。斷言<code>isdisjoint</code>、<code>issubset</code>和<code>issuperset</code>提供了集合比較操作。集合是可變的，並且可以使用<code>add</code>、<code>remove</code>、<code>discard</code>和<code>pop</code>一次修改一個元素。額外的方法提供了多元素的修改，例如<code>clear</code>和<code>update</code>。Python <a href="http://docs.python.org/py3k/library/stdtypes.html#set">集合文檔</a>十分詳細並足夠易懂。</p>
+<p>**實現集合。**抽象上，集合是不同對象的容器，支持成員測試、交集、並集和附加操作。向集合添加元素會返回新的集合，它包含原始集合的所有元素，如果沒有重複的話，也包含新的元素。並集和交集運算返回出現在任意一個或兩個集合中的元素構成的集合。就像任何數據抽象那樣，我們可以隨意實現任何集合表示上的任何函數，只要它們提供這種行為。</p>
+<p>在這章的剩餘部分，我們會考慮三個實現集合的不同方式，它們在表示上不同。我們會通過分析集合操作的增長度，刻畫這些不同表示的效率。我們也會使用這一章之前的<code>Rlist</code>和<code>Tree</code>類，它們可以編寫用於集合元素操作的簡單而優雅的遞歸解決方案。</p>
+<p>**作為無序序列的集合。**一種集合的表示方式是看做沒有出現多於一次的元素的序列。空集由空序列來表示。成員測試會遞歸遍歷整個列表。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def empty(s):
+        return s is Rlist.empty
+&gt;&gt;&gt; def set_contains(s, v):
+        """Return True if and only if set s contains v."""
+        if empty(s):
+            return False
+        elif s.first == v:
+            return True
+        return set_contains(s.rest, v)
+&gt;&gt;&gt; s = Rlist(1, Rlist(2, Rlist(3)))
+&gt;&gt;&gt; set_contains(s, 2)
+True
+&gt;&gt;&gt; set_contains(s, 5)
+False
+</code></pre>
+<p>這個<code>set_contains </code>的實現需要<code>Θ(n)</code>的時間來測試元素的成員性，其中<code>n</code>是集合<code>s</code>的大小。使用這個線性時間的成員測試函數，我們可以將元素添加到集合中，也是線性時間。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def adjoin_set(s, v):
+        """Return a set containing all elements of s and element v."""
+        if set_contains(s, v):
+            return s
+        return Rlist(v, s)
+&gt;&gt;&gt; t = adjoin_set(s, 4)
+&gt;&gt;&gt; t
+Rlist(4, Rlist(1, Rlist(2, Rlist(3))))
+</code></pre>
+<p>那麼問題來了，我們應該在設計表示時關注效率。計算兩個集合<code>set1</code>和<code>set2</code>的交集需要成員測試，但是這次每個<code>set1</code>的元素必須測試<code>set2</code>中的成員性，對於兩個大小為<code>n</code>的集合，這會產生步驟數量的平方增長度<code>Θ(n^2)</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def intersect_set(set1, set2):
+        """Return a set containing all elements common to set1 and set2."""
+        return filter_rlist(set1, lambda v: set_contains(set2, v))
+&gt;&gt;&gt; intersect_set(t, map_rlist(s, square))
+Rlist(4, Rlist(1))
+</code></pre>
+<p>在計算兩個集合的並集時，我們必須小心避免兩次包含任意一個元素。<code>union_set </code>函數也需要線性數量的成員測試，同樣會產生包含<code>Θ(n^2)</code>步驟的過程。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def union_set(set1, set2):
+        """Return a set containing all elements either in set1 or set2."""
+        set1_not_set2 = filter_rlist(set1, lambda v: not set_contains(set2, v))
+        return extend_rlist(set1_not_set2, set2)
+&gt;&gt;&gt; union_set(t, s)
+Rlist(4, Rlist(1, Rlist(2, Rlist(3))))
+</code></pre>
+<p>**作為有序元組的集合。**一種加速我們的集合操作的方式是修改表示，使集合元素遞增排列。為了這樣做，我們需要一些比較兩個對象的方式，使我們能判斷哪個更大。Python 中，許多不同對象類型都可以使用<code>&lt;</code>和<code>&gt;</code>運算符比較，但是我們會專注於這個例子中的數值。我們會通過將元素遞增排列來表示數值集合。</p>
+<p>有序的一個優點會在<code>set_contains</code>體現：在檢查對象是否存在時，我們不再需要掃描整個集合。如果我們到達了大於要尋找的元素的集合元素，我們就知道這個元素不在集合中：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def set_contains(s, v):
+        if empty(s) or s.first &gt; v:
+            return False
+        elif s.first == v:
+            return True
+        return set_contains(s.rest, v)
+&gt;&gt;&gt; set_contains(s, 0)
+False
+</code></pre>
+<p>這節省了多少步呢？最壞的情況中，我們所尋找的元素可能是集合中最大的元素，所以步驟數量和無序表示相同。另一方面，如果我們尋找許多不同大小的元素，我們可以預料到有時我們可以在列表開頭的位置停止搜索，其它情況下我們仍舊需要檢測整個列表。平均上我們應該需要檢測集合中一半的元素。所以，步驟數量的平均值應該是<code>n/2</code>。這還是<code>Θ(n)</code>的增長度，但是它確實會在平均上為我們節省之前實現的一半步驟數量。</p>
+<p>我們可以通過重新實現<code>intersect_set</code>獲取更加可觀的速度提升。在無序表示中，這個操作需要<code>Θ(n^2)</code>的步驟，因為我們對<code>set1</code>的每個元素執行<code>set2</code>上的完整掃描。但是使用有序的實現，我們可以使用更加機智的方式。我們同時迭代兩個集合，跟蹤<code>set1</code>中的元素<code>e1</code>和<code>set2</code>中的元素<code>e2</code>。當<code>e1</code>和<code>e2</code>相等時，我們在交集中添加該元素。</p>
+<p>但是，假設<code>e1</code>小於<code>e2</code>，由於<code>e2</code>比<code>set2</code>的剩餘元素更小，我們可以立即推斷出<code>e1</code>不會出現在<code>set2</code>剩餘部分的任何位置，因此也不會出現在交集中。所以，我們不再需要考慮<code>e1</code>，我們將它丟棄並來到<code>set1</code>的下一個元素。當<code>e2 &lt; e1</code>時，我們可以使用相似的邏輯來步進<code>set2</code>中的元素。下面是這個函數：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def intersect_set(set1, set2):
+        if empty(set1) or empty(set2):
+            return Rlist.empty
+        e1, e2 = set1.first, set2.first
+        if e1 == e2:
+            return Rlist(e1, intersect_set(set1.rest, set2.rest))
+        elif e1 &lt; e2:
+            return intersect_set(set1.rest, set2)
+        elif e2 &lt; e1:
+            return intersect_set(set1, set2.rest)
+&gt;&gt;&gt; intersect_set(s, s.rest)
+Rlist(2, Rlist(3))
+</code></pre>
+<p>為了估計這個過程所需的步驟數量，觀察每一步我們都縮小了至少集合的一個元素的大小。所以，所需的步驟數量最多為<code>set1</code>和<code>set2</code>的大小之和，而不是無序表示所需的大小之積。這是<code>Θ(n)</code>而不是<code>Θ(n^2)</code>的增長度 -- 即使集合大小適中，它也是一個相當可觀的加速。例如，兩個大小為<code>100</code>的集合的交集需要 <code>200</code>步，而不是無序表示的 10000 步。</p>
+<p>表示為有序序列的集合的添加和並集操作也以線性時間計算。這些實現都留做練習。</p>
+<p>**作為二叉樹的集合。**我們可以比有序列表表示做得更好，通過將幾個元素重新以樹的形式排列。我們使用之前引入的<code>Tree</code>類。樹根的<code>entry</code>持有集合的一個元素。<code>left</code>分支的元素包括所有小於樹根元素的元素。<code>right</code>分支的元素包括所有大於樹根元素的元素。下面的圖展示了一些樹，它們表示集合<code>{1, 3, 5, 7, 9, 11}</code>。相同的集合可能會以不同形式的樹來表示。有效表示所需的唯一條件就是所有<code>left</code>子樹的元素應該小於<code>entry</code>，並且所有<code>right</code>子樹的元素應該大於它。</p>
+<p><img src="img/set_trees.png" alt="" /></p>
+<p>樹形表示的優點是：假設我們打算檢查<code>v</code>是否在集合中。我們通過將<code>v</code>於<code>entry</code>比較開始。如果<code>v</code>小於它，我們就知道了我們只需要搜索<code>left</code>子樹。如果<code>v</code>大於它，我們只需要搜索<code>right</code>子樹。現在如果樹是“平衡”的，每個這些子樹都約為整個的一半大小。所以，每一步中我們都可以將大小為<code>n</code>的樹的搜索問題降至搜索大小為<code>n/2</code>的子樹。由於樹的大小在每一步減半，我們應該預料到，用戶搜索樹的步驟以<code>Θ(log n)</code>增長。比起之前的表示，它的速度對於大型集合有可觀的提升。<code>set_contains </code>函數利用了樹形集合的有序結構：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def set_contains(s, v):
+        if s is None:
+            return False
+        elif s.entry == v:
+            return True
+        elif s.entry &lt; v:
+            return set_contains(s.right, v)
+        elif s.entry &gt; v:
+            return set_contains(s.left, v)
+</code></pre>
+<p>向集合添加元素與之類似，並且也需要<code>Θ(log n)</code>的增長度。為了添加值<code>v</code>，我們將<code>v</code>與<code>entry</code>比較，來決定<code>v</code>應該添加到<code>right</code>還是<code>left</code>分支，以及是否已經將<code>v</code>添加到了合適的分支上。我們將這個新構造的分支與原始的<code>entry</code>和其它分支組合。如果<code>v</code>等於<code>entry</code>，我們就可以返回這個節點。如果我們被要求將<code>v</code>添加到空的樹中，我們會生成一個<code>Tree</code>，它包含<code>v</code>作為<code>entry</code>，並且<code>left</code>和<code>right</code>都是空的分支。下面是這個函數：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def adjoin_set(s, v):
+        if s is None:
+            return Tree(v)
+        if s.entry == v:
+            return s
+        if s.entry &lt; v:
+            return Tree(s.entry, s.left, adjoin_set(s.right, v))
+        if s.entry &gt; v:
+            return Tree(s.entry, adjoin_set(s.left, v), s.right)
+
+&gt;&gt;&gt; adjoin_set(adjoin_set(adjoin_set(None, 2), 3), 1)
+Tree(2, Tree(1), Tree(3))
+</code></pre>
+<p>搜索該樹可以以對數步驟數量執行，我們這個敘述基於樹是“平衡”的假設。也就是說，樹的左子樹和右子樹都擁有相同數量的相應元素，使每個子樹含有母樹一半的元素。但是我們如何確定，我們構造的樹就是平衡的呢？即使我們以一顆平衡樹開始，使用<code>adjoin_set</code>添加元素也會產生不平衡的結果。由於新添加的元素位置取決於如何將元素與集合中的已有元素比較，我們可以預測，如果我們“隨機”添加元素到樹中，樹在平均上就會趨向於平衡。</p>
+<p>但是這不是一個保證。例如，如果我們以空集開始，並向序列中添加 1 到 7，我們就會在最後得到很不平衡的樹，其中所有左子樹都是空的，所以它與簡單的有序列表相比並沒有什麼優勢。一種解決這個問題的方式是定義一種操作，它將任意的樹轉換為具有相同元素的平衡樹。我們可以在每個<code>adjoin_set</code>操作之後執行這個轉換來保證我們的集合是平衡的。</p>
+<p>交集和並集操作可以在樹形集合上以線性時間執行，通過將它們轉換為有序的列表，並轉換回來。細節留做練習。</p>
+<p>**Python 集合實現。**Python 內建的<code>set</code>類型並沒有使用上述任意一種表示。反之，Python 使用了一種實現，它的成員測試和添加操作是（近似）常量時間的，基於一種叫做哈希（散列）的機制，這是其它課程的話題。內建的 Python 集合不能包含可變的數據類型，例如列表、字典或者其它集合。為了能夠嵌套集合，Python 也提供了一種內建的不可變<code>frozenset </code>類，除了可變操作和運算符之外，它擁有和<code>set</code>相同的方法。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="3.2.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="3.4.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="3.2.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="3.4.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

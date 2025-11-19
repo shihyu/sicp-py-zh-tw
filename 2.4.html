@@ -1,0 +1,679 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>2.4 可變數據 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="24-可變數據"><a class="header" href="#24-可變數據">2.4 可變數據</a></h1>
+<blockquote>
+<p>來源：<a href="http://www-inst.eecs.berkeley.edu/~cs61a/sp12/book/objects.html#mutable-data">2.4   Mutable Data</a></p>
+</blockquote>
+<blockquote>
+<p>譯者：<a href="https://github.com/wizardforcel">飛龍</a></p>
+</blockquote>
+<blockquote>
+<p>協議：<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</blockquote>
+<p>我們已經看到了抽象在幫助我們應對大型系統的複雜性時如何至關重要。有效的程序整合也需要一些組織原則，指導我們構思程序的概要設計。特別地，我們需要一些策略來幫助我們構建大型系統，使之模塊化。也就是說，它們可以“自然”劃分為可以分離開發和維護的各個相關部分。</p>
+<p>我們用於創建模塊化程序的強大工具之一，是引入可能會隨時間改變的新類型數據。這樣，單個數據可以表示獨立於其他程序演化的東西。對象行為的改變可能會由它的歷史影響，就像世界中的實體那樣。向數據添加狀態是這一章最終目標：面向對象編程的要素。</p>
+<p>我們目前引入的原生數據類型 -- 數值、布爾值、元組、範圍和字符串 -- 都是不可變類型的對象。雖然名稱的綁定可以在執行過程中修改為環境中不同的值，但是這些值本身不會改變。這一章中，我們會介紹一組可變數據類型。可變對象可以在程序執行期間改變。</p>
+<h2 id="241-局部狀態"><a class="header" href="#241-局部狀態">2.4.1 局部狀態</a></h2>
+<p>我們第一個可變對象的例子就是局部狀態。這個狀態會在程序執行期間改變。</p>
+<p>為了展示函數的局部狀態是什麼東西，讓我們對從銀行取錢的情況進行建模。我們會通過創建叫做<code>withdraw</code>的函數來實現它，它將要取出的金額作為參數。如果賬戶中有足夠的錢來取出，<code>withdraw</code>應該返回取錢之後的餘額。否則，<code>withdraw</code>應該返回消息<code>'Insufficient funds'</code>。例如，如果我們以賬戶中的<code>$100</code>開始，我們希望通過調用<code>withdraw</code>來得到下面的序列：</p>
+<pre><code class="language-py">&gt;&gt;&gt; withdraw(25)
+75
+&gt;&gt;&gt; withdraw(25)
+50
+&gt;&gt;&gt; withdraw(60)
+'Insufficient funds'
+&gt;&gt;&gt; withdraw(15)
+35
+</code></pre>
+<p>觀察表達式<code>withdraw(25)</code>，求值了兩次，產生了不同的值。這是一種用戶定義函數的新行為：它是非純函數。調用函數不僅僅返回一個值，同時具有以一些方式修改函數的副作用，使帶有相同參數的下次調用返回不同的結果。我們所有用戶定義的函數，到目前為止都是純函數，除非他們調用了非純的內建函數。它們仍舊是純函數，因為它們並不允許修改任何在局部環境幀之外的東西。</p>
+<p>為了使<code>withdraw</code>有意義，它必須由一個初始賬戶餘額創建。<code>make_withdraw</code>函數是個高階函數，接受起始餘額作為參數，<code>withdraw</code>函數是它的返回值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; withdraw = make_withdraw(100)
+</code></pre>
+<p><code>make_withdraw</code>的實現需要新類型的語句：<code>nonlocal</code>語句。當我們調用<code>make_withdraw</code>時，我們將名稱<code>balance</code>綁定到初始值上。之後我們定義並返回了局部函數，<code>withdraw</code>，它在調用時更新並返回<code>balance</code>的值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_withdraw(balance):
+        """Return a withdraw function that draws down balance with each call."""
+        def withdraw(amount):
+            nonlocal balance                 # Declare the name "balance" nonlocal
+            if amount &gt; balance:
+                return 'Insufficient funds'
+            balance = balance - amount       # Re-bind the existing balance name
+            return balance
+        return withdraw
+</code></pre>
+<p>這個實現的新奇部分是<code>nonlocal</code>語句，無論什麼時候我們修改了名稱<code>balance</code>的綁定，綁定都會在<code>balance</code>所綁定的第一個幀中修改。回憶一下，在沒有<code>nonlocal</code>語句的情況下，賦值語句總是會在環境的第一個幀中綁定名稱。<code>nonlocal</code>語句表明，名稱出現在環境中不是第一個（局部）幀，或者最後一個（全局）幀的其它地方。</p>
+<p>我們可以將這些修改使用環境圖示來可視化。下面的環境圖示展示了每個調用的效果，以上面的定義開始。我們省略了函數值中的代碼，以及不在我們討論中的表達式樹。</p>
+<p><img src="img/nonlocal_def.png" alt="" /></p>
+<p>我們的定義語句擁有平常的效果：它創建了新的用戶定義函數，並且將名稱<code>make_withdraw</code>在全局幀中綁定到那個函數上。</p>
+<p>下面，我們使用初始的餘額參數<code>20</code>來調用<code>make_withdraw</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; wd = make_withdraw(20)
+</code></pre>
+<p>這個賦值語句將名稱<code>wd</code>綁定到全局幀中的返回函數上：</p>
+<p><img src="img/nonlocal_assign.png" alt="" /></p>
+<p>所返回的函數，（內部）叫做<code>withdraw</code>，和定義所在位置即<code>make_withdraw</code>的局部環境相關聯。名稱<code>balance</code>在這個局部環境中綁定。在例子的剩餘部分中，<code>balance</code>名稱只有這一個綁定，這非常重要。</p>
+<p>下面，我們求出以總數<code>5</code>調用<code>withdraw</code>的表達式的值：</p>
+<pre><code class="language-py">&gt;&gt;&gt; wd(5)
+15
+</code></pre>
+<p>名稱<code>wd</code>綁定到了<code>withdraw</code>函數上，所以<code>withdraw</code>的函數體在新的環境中求值，新的環境擴展自<code>withdraw</code>定義所在的環境。跟蹤<code>withdraw</code>求值的效果展示了 Python 中<code>nonlocal</code>語句的效果。</p>
+<p><img src="img/nonlocal_call.png" alt="" /></p>
+<p><code>withdraw</code>的賦值語句通常在<code>withdraw</code>的局部幀中為<code>balance</code>創建新的綁定。由於<code>nonlocal</code>語句，賦值運算找到了<code>balance</code>定義位置的第一幀，並在那裡重新綁定名稱。如果<code>balance</code>之前沒有綁定到值上，那麼<code>nonlocal</code>語句會產生錯誤。</p>
+<p>通過修改<code>balance</code>綁定的行為，我們也修改了<code>withdraw</code>函數。下次<code>withdraw</code>調用的時候，名稱<code>balance</code>會求值為<code>15</code>而不是<code>20</code>。</p>
+<p>當我們第二次調用<code>wd</code>時，</p>
+<pre><code class="language-py">&gt;&gt;&gt; wd(3)
+12
+</code></pre>
+<p>我們發現綁定到<code>balance</code>的值的修改可在兩個調用之間積累。</p>
+<p><img src="img/nonlocal_recall.png" alt="" /></p>
+<p>這裡，第二次調用<code>withdraw</code>會創建第二個局部幀，像之前一樣，但是，<code>withdraw</code>的兩個幀都擴展自<code>make_withdraw</code>的環境，它們都包含<code>balance</code>的綁定。所以，它們共享特定的名稱綁定，調用<code>withdraw</code>具有改變環境的副作用，並且會由之後的<code>withdraw</code>調用繼承。</p>
+<p>**實踐指南。**通過引入<code>nonlocal</code>語句，我們發現了賦值語句的雙重作用。它們修改局部綁定，或者修改非局部綁定。實際上，賦值語句已經有了兩個作用：創建新的綁定，或者重新綁定現有名稱。Python 賦值的許多作用使賦值語句的執行效果變得模糊。作為一個程序員，你應該用文檔清晰記錄你的代碼，使賦值的效果可被其它人理解。</p>
+<h2 id="242-非局部賦值的好處"><a class="header" href="#242-非局部賦值的好處">2.4.2 非局部賦值的好處</a></h2>
+<p>非局部賦值是將程序作為獨立和自主的對象觀察的重要步驟，對象彼此交互，但是各自管理各自的內部狀態。</p>
+<p>特別地，非局部賦值提供了在函數的局部範圍中維護一些狀態的能力，這些狀態會在函數之後的調用中演化。和特定<code>withdraw</code>函數相關的<code>balance</code>在所有該函數的調用中共享。但是，<code>withdraw</code>實例中的<code>balance</code>綁定對程序的其餘部分不可見。只有<code>withdraw</code>關聯到了<code>make_withdraw</code>的幀，<code>withdraw</code>在那裡被定義。如果<code>make_withdraw</code>再次調用，它會創建單獨的幀，帶有單獨的<code>balance</code>綁定。</p>
+<p>我們可以繼續以我們的例子來展示這個觀點。<code>make_withdraw</code>的第二個調用返回了第二個<code>withdraw</code>函數，它關聯到了另一個環境上。</p>
+<pre><code class="language-py">&gt;&gt;&gt; wd2 = make_withdraw(7)
+</code></pre>
+<p>第二個<code>withdraw</code>函數綁定到了全局幀的名稱<code>wd2</code>上。我們使用星號來省略了表示這個綁定的線。現在，我們看到實際上有兩個<code>balance</code>的綁定。名稱<code>wd</code>仍舊綁定到餘額為<code>12</code>的<code>withdraw</code>函數上，而<code>wd2</code>綁定到了餘額為<code>7</code>的新的<code>withdraw</code>函數上。</p>
+<p><img src="img/nonlocal_def2.png" alt="" /></p>
+<p>最後，我們調用綁定到<code>wd2</code>上的第二個<code>withdraw</code>函數：</p>
+<pre><code class="language-py">&gt;&gt;&gt; wd2(6)
+1
+</code></pre>
+<p>這個調用修改了非局部名稱<code>balance</code>的綁定，但是不影響在全局幀中綁定到名稱<code>wd</code>的第一個<code>withdraw</code>。</p>
+<p><img src="img/nonlocal_call2.png" alt="" /></p>
+<p>這樣，<code>withdraw</code>的每個實例都維護它自己的餘額狀態，但是這個狀態對程序中其它函數不可見。在更高層面上觀察這個情況，我們創建了銀行賬戶的抽象，它管理自己的內部狀態，但以一種方式對真實世界的賬戶進行建模：它基於自己的歷史提取請求來隨時間變化。</p>
+<h2 id="243-非局部賦值的代價"><a class="header" href="#243-非局部賦值的代價">2.4.3 非局部賦值的代價</a></h2>
+<p>我們擴展了我們的計算環境模型，用於解釋非局部賦值的效果。但是，非局部複製與我們思考名稱和值的方式有一些細微差異。</p>
+<p>之前，我們的值並沒有改變，僅僅是我們的名稱和綁定發生了變化。當兩個名稱<code>a</code>和<code>b</code>綁定到<code>4</code>上時，它們綁定到了相同的<code>4</code>還是不同的<code>4</code>並不重要。我們說，只有一個<code>4</code>對象，並且它永不會改變。</p>
+<p>但是，帶有狀態的函數不是這樣的。當兩個名稱<code>wd</code>和<code>wd2</code>都綁定到<code>withdraw</code>函數時，它們綁定到相同函數還是函數的兩個不同實例，就很重要了。考慮下面的例子，它與我們之前分析的那個正好相反：</p>
+<pre><code class="language-py">&gt;&gt;&gt; wd = make_withdraw(12)
+&gt;&gt;&gt; wd2 = wd
+&gt;&gt;&gt; wd2(1)
+11
+&gt;&gt;&gt; wd(1)
+10
+</code></pre>
+<p>這裡，通過<code>wd2</code>調用函數會修改名稱為<code>wd</code>的函數的值，因為兩個名稱都指向相同的函數。這些語句執行之後的環境圖示展示了這個現象：</p>
+<p><img src="img/nonlocal_corefer.png" alt="" /></p>
+<p>兩個名稱指向同一個值在世界上不常見，但我們程序中就是這樣。但是，由於值會隨時間改變，我們必須非常仔細來理解其它名稱上的變化效果，它們可能指向這些值。</p>
+<p>正確分析帶有非局部賦值代碼的關鍵是，記住只有函數調用可以創建新的幀。賦值語句始終改變現有幀中的綁定。這裡，除非<code>make_withdraw</code>調用了兩次，<code>balance</code>還是隻有一個綁定。</p>
+<p>**變與不變。**這些細微差別出現的原因是，通過引入修改非局部環境的非純函數，我們改變了表達式的本質。只含有純函數的表達式是引用透明（referentially transparent）的。如果我們將它的子表達式換成子表達式的值，它的值不會改變。</p>
+<p>重新綁定的操作違反了引用透明的條件，因為它們不僅僅返回一個值。它們修改了環境。當我們引入任意重綁定的時候，我們就會遇到一個棘手的認識論問題：它對於兩個相同的值意味著什麼。在我們的計算環境模型中，兩個分別定義的函數並不是相同的，因為其中一個的改變並不影響另一個。</p>
+<p>通常，只要我們不會修改數據對象，我們就可以將複合數據對象看做其部分的總和。例如，有理數可以通過提供分子和分母來確定。但是這個觀點在變化出現時不再成立了，其中複合數據對象擁有一個“身份”，不同於組成它的各個部分。即使我們通過取錢來修改了餘額，某個銀行賬戶還是“相同”的銀行賬戶。相反，我們可以讓兩個銀行賬戶碰巧具有相同的餘額，但它們是不同的對象。</p>
+<p>儘管它引入了新的困難，非局部賦值是個創建模塊化編程的強大工具，程序的不同部分，對應不同的環境幀，可以在程序執行中獨立演化。而且，使用帶有局部狀態的函數，我們就能實現可變數據類型。在這一節的剩餘部分，我們介紹了一些最實用的 Python 內建數據類型，以及使用帶有非局部賦值的函數，來實現這些數據類型的一些方法。</p>
+<h2 id="244-列表"><a class="header" href="#244-列表">2.4.4 列表</a></h2>
+<p><code>list</code>是 Python 中最使用和靈活的數據類型。列表類似於元組，但是它是可變的。方法調用和賦值語句都可以修改列表的內容。</p>
+<p>我們可以通過一個展示（極大簡化的）撲克牌歷史的例子，來介紹許多列表編輯操作。例子中的註釋描述了每個方法的效果。</p>
+<p>撲克牌發明於中國，大概在 9 世紀。早期的牌組中有三個花色，它們對應錢的三個面額。</p>
+<pre><code class="language-py">&gt;&gt;&gt; chinese_suits = ['coin', 'string', 'myriad']  # A list literal
+&gt;&gt;&gt; suits = chinese_suits                         # Two names refer to the same list
+</code></pre>
+<p>撲克牌傳到歐洲（也可能通過埃及）之後，西班牙的牌組（oro）中之只保留了硬幣的花色。</p>
+<pre><code class="language-py">&gt;&gt;&gt; suits.pop()             # Removes and returns the final element
+'myriad'
+&gt;&gt;&gt; suits.remove('string')  # Removes the first element that equals the argument
+</code></pre>
+<p>然後又添加了三個新的花色（它們的設計和名稱隨時間而演化），</p>
+<pre><code class="language-py">&gt;&gt;&gt; suits.append('cup')              # Add an element to the end
+&gt;&gt;&gt; suits.extend(['sword', 'club'])  # Add all elements of a list to the end
+</code></pre>
+<p>意大利人把劍叫做“黑桃”：</p>
+<pre><code class="language-py">&gt;&gt;&gt; suits[2] = 'spade'  # Replace an element
+</code></pre>
+<p>下面是傳統的意大利牌組：</p>
+<pre><code class="language-py">&gt;&gt;&gt; suits
+['coin', 'cup', 'spade', 'club']
+</code></pre>
+<p>我們現在在美國使用的法式變體修改了前兩個：</p>
+<pre><code class="language-py">&gt;&gt;&gt; suits[0:2] = ['heart', 'diamond']  # Replace a slice
+&gt;&gt;&gt; suits
+['heart', 'diamond', 'spade', 'club']
+</code></pre>
+<p>也存在用於插入、排序和反轉列表的操作。所有這些修改操作都改變了列表的值，它們並不創建新的列表對象。</p>
+<p>**共享和身份。**由於我們修改了一個列表，而不是創建新的列表，綁定到名稱<code>chinese_suits</code>上的對象也改變了，因為它與綁定到<code>suits</code>上的對象是相同的列表對象。</p>
+<pre><code class="language-py">&gt;&gt;&gt; chinese_suits  # This name co-refers with "suits" to the same list
+['heart', 'diamond', 'spade', 'club']
+</code></pre>
+<p>列表可以使用<code>list</code>構造函數來複制。其中一個的改變不會影響另一個，除非它們共享相同的結構。</p>
+<pre><code class="language-py">&gt;&gt;&gt; nest = list(suits)  # Bind "nest" to a second list with the same elements
+&gt;&gt;&gt; nest[0] = suits     # Create a nested list
+</code></pre>
+<p>在最後的賦值之後，我們只剩下下面的環境，其中列表使用盒子和指針的符號來表示：</p>
+<p><img src="img/lists.png" alt="" /></p>
+<p>根據這個環境，修改由<code>suites</code>指向的列表會影響<code>nest</code>第一個元素的嵌套列表，但是不會影響其他元素：</p>
+<pre><code class="language-py">&gt;&gt;&gt; suits.insert(2, 'Joker')  # Insert an element at index 2, shifting the rest
+&gt;&gt;&gt; nest
+[['heart', 'diamond', 'Joker', 'spade', 'club'], 'diamond', 'spade', 'club']
+</code></pre>
+<p>與之類似，在<code>next</code>的第一個元素上撤銷這個修改也會影響到<code>suit</code>。</p>
+<p>由於這個<code>pop</code>方法的調用，我們返回到了上面描述的環境。</p>
+<p>由於兩個列表具有相同內容，但是實際上是不同的列表，我們需要一種手段來測試兩個對象是否相同。Python 引入了兩個比較運算符，叫做<code>is</code>和<code>is not</code>，測試了兩個表達式實際上是否求值為同一個對象。如果兩個對象的當前值相等，並且一個對象的改變始終會影響另一個，那麼兩個對象是同一個對象。身份是個比相等性更強的條件。</p>
+<blockquote>
+<p>譯者注：兩個對象當且僅當在內存中的位置相同時為同一個對象。CPython 的實現直接比較對象的地址來確定。</p>
+</blockquote>
+<pre><code class="language-py">&gt;&gt;&gt; suits is nest[0]
+True
+&gt;&gt;&gt; suits is ['heart', 'diamond', 'spade', 'club']
+False
+&gt;&gt;&gt; suits == ['heart', 'diamond', 'spade', 'club']
+True
+</code></pre>
+<p>最後的兩個比較展示了<code>is</code>和<code>==</code>的區別，前者檢查身份，而後者檢查內容的相等性。</p>
+<p>**列表推導式。**列表推導式使用擴展語法來創建列表，與生成器表達式的語法相似。</p>
+<p>例如，<code>unicodedata</code>模塊跟蹤了 Unicode 字母表中每個字符的官方名稱。我們可以查找與名稱對應的字符，包含這些卡牌花色的字符。</p>
+<pre><code class="language-py">&gt;&gt;&gt; from unicodedata import lookup
+&gt;&gt;&gt; [lookup('WHITE ' + s.upper() + ' SUIT') for s in suits]
+['♡', '♢', '♤', '♧']
+</code></pre>
+<p>列表推導式使用序列的接口約定增強了數據處理的範式，因為列表是一種序列數據類型。</p>
+<p>**擴展閱讀。**Dive Into Python 3 的<a href="http://diveintopython3.ep.io/comprehensions.html">推導式</a>一章包含了一些示例，展示瞭如何使用 Python 瀏覽計算機的文件系統。這一章介紹了<code>os</code>模塊，它可以列出目錄的內容。這個材料並不是這門課的一部分，但是推薦給任何想要增加 Python 知識和技巧的人。</p>
+<p>**實現。**列表是序列，就像元組一樣。Python 語言並不提供給我們列表實現的直接方法，只提供序列抽象，和我們在這一節介紹的可變方法。為了克服這一語言層面的抽象界限，我們可以開發列表的函數式實現，再次使用遞歸表示。這一節也有第二個目的：加深我們對調度函數的理解。</p>
+<p>我們會將列表實現為函數，它將一個遞歸列表作為自己的局部狀態。列表需要有一個身份，就像任何可變值那樣。特別地，我們不能使用<code>None</code>來表示任何空的可變列表，因為兩個空列表並不是相同的值（例如，向一個列表添加元素並不會添加到另一個），但是<code>None is None</code>。另一方面，兩個不同的函數足以區分兩個兩個空列表，它們都將<code>empty_rlist</code>作為局部狀態。</p>
+<p>我們的可變列表是個調度函數，就像我們偶對的函數式實現也是個調度函數。它檢查輸入“信息”是否為已知信息，並且對每個不同的輸入執行相應的操作。我們的可變列表可響應五個不同的信息。前兩個實現了序列抽象的行為。接下來的兩個添加或刪除列表的第一個元素。最後的信息返回整個列表內容的字符串表示。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_mutable_rlist():
+        """Return a functional implementation of a mutable recursive list."""
+        contents = empty_rlist
+        def dispatch(message, value=None):
+            nonlocal contents
+            if message == 'len':
+                return len_rlist(contents)
+            elif message == 'getitem':
+                return getitem_rlist(contents, value)
+            elif message == 'push_first':
+                contents = make_rlist(value, contents)
+            elif message == 'pop_first':
+                f = first(contents)
+                contents = rest(contents)
+                return f
+            elif message == 'str':
+                return str(contents)
+        return dispatch
+</code></pre>
+<p>我們也可以添加一個輔助函數，來從任何內建序列中構建函數式實現的遞歸列表。只需要以遞歸順序添加每個元素。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def to_mutable_rlist(source):
+        """Return a functional list with the same contents as source."""
+        s = make_mutable_rlist()
+        for element in reversed(source):
+            s('push_first', element)
+        return s
+</code></pre>
+<p>在上面的定義中，函數<code>reversed</code>接受並返回可迭代值。它是使用序列的接口約定的另一個示例。</p>
+<p>這裡，我們可以構造函數式實現的列表，要注意列表自身也是個函數。</p>
+<pre><code class="language-py">&gt;&gt;&gt; s = to_mutable_rlist(suits)
+&gt;&gt;&gt; type(s)
+&lt;class 'function'&gt;
+&gt;&gt;&gt; s('str')
+"('heart', ('diamond', ('spade', ('club', None))))"
+</code></pre>
+<p>另外，我們可以像列表<code>s</code>傳遞信息來修改它的內容，比如移除第一個元素。</p>
+<pre><code class="language-py">&gt;&gt;&gt; s('pop_first')
+'heart'
+&gt;&gt;&gt; s('str')
+"('diamond', ('spade', ('club', None)))"
+</code></pre>
+<p>原則上，操作<code>push_first</code>和<code>pop_first</code>足以對列表做任意修改。我們總是可以清空整個列表，之後將它舊的內容替換為想要的結果。</p>
+<p>**消息傳遞。**給予一些時間，我們就能實現許多實用的 Python 列表可變操作，比如<code>extend</code>和<code>insert</code>。我們有一個選擇：我們可以將它們全部實現為函數，這會使用現有的消息<code>pop_first</code>和<code>push_first</code>來實現所有的改變操作。作為代替，我們也可以向<code>dispatch</code>函數體添加額外的<code>elif</code>子句，每個子句檢查一個消息（例如<code>'extend'</code>），並且直接在<code>contents</code>上做出合適的改變。</p>
+<p>第二個途徑叫做消息傳遞，它把數據值上面所有操作的邏輯封裝在一個函數中，這個函數響應不同的消息。一個使用消息傳遞的程序定義了調度函數，每個函數都擁有局部狀態，通過傳遞“消息”作為第一個參數給這些函數來組織計算。消息是對應特定行為的字符串。</p>
+<p>可以想象，在<code>dispatch</code>的函數體中通過名稱來枚舉所有這些消息非常無聊，並且易於出現錯誤。Python 的字典提供了一種數據類型，會幫助我們管理消息和操作之間的映射，它會在下一節中介紹。</p>
+<h2 id="245-字典"><a class="header" href="#245-字典">2.4.5 字典</a></h2>
+<p>字典是 Python 內建數據類型，用於儲存和操作對應關係。字典包含了鍵值對，其中鍵和值都可以是對象。字典的目的是提供一種抽象，用於儲存和獲取下標不是連續整數，而是描述性的鍵的值。</p>
+<p>字符串通常用作鍵，因為字符串通常用於表示事物名稱。這個字典字面值提供了不同羅馬數字的值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; numerals = {'I': 1.0, 'V': 5, 'X': 10}
+</code></pre>
+<p>我們可以使用元素選擇運算符，來通過鍵查找值，我們之前將其用於序列。</p>
+<pre><code class="language-py">&gt;&gt;&gt; numerals['X']
+10
+</code></pre>
+<p>字典的每個鍵最多隻能擁有一個值。添加新的鍵值對或者修改某個鍵的已有值，可以使用賦值運算符來完成。</p>
+<pre><code class="language-py">&gt;&gt;&gt; numerals['I'] = 1
+&gt;&gt;&gt; numerals['L'] = 50
+&gt;&gt;&gt; numerals
+{'I': 1, 'X': 10, 'L': 50, 'V': 5}
+</code></pre>
+<p>要注意，<code>'L'</code>並沒有添加到上面輸出的末尾。字典是無序的鍵值對集合。當我們打印字典時，鍵和值都以某種順序來渲染，但是對語言的用戶來說，不應假設順序總是這樣。</p>
+<p>字典抽象也支持多種方法，來從整體上迭代字典中的內容。方法<code>keys</code>、<code>values</code>和<code>items</code>都返回可迭代的值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; sum(numerals.values())
+66
+</code></pre>
+<p>通過調用<code>dict</code>構造函數，鍵值對的列表可以轉換為字典。</p>
+<pre><code class="language-py">&gt;&gt;&gt; dict([(3, 9), (4, 16), (5, 25)])
+{3: 9, 4: 16, 5: 25}
+</code></pre>
+<p>字典也有一些限制：</p>
+<ul>
+<li>字典的鍵不能是可變內建類型的對象。</li>
+<li>一個給定的鍵最多隻能有一個值。</li>
+</ul>
+<p>第一條限制被綁定到了 Python 中字典的底層實現上。這個實現的細節並不是這門課的主題。直覺上，鍵告訴了 Python 應該在內存中的哪裡尋找鍵值對；如果鍵發生改變，鍵值對就會丟失。</p>
+<p>第二個限制是字典抽象的結果，它為儲存和獲取某個鍵的值而設計。如果字典中最多隻存在一個這樣的值，我們只能獲取到某個鍵的一個值。</p>
+<p>由字典實現的一個實用方法是<code>get</code>，如果鍵存在的話，它返回鍵的值，否則返回一個默認值。<code>get</code>的參數是鍵和默認值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; numerals.get('A', 0)
+0
+&gt;&gt;&gt; numerals.get('V', 0)
+5
+</code></pre>
+<p>字典也擁有推導式語法，和列表和生成器表達式類似。求解字典推導式會產生新的字典對象。</p>
+<pre><code class="language-py">&gt;&gt;&gt; {x: x*x for x in range(3,6)}
+{3: 9, 4: 16, 5: 25}
+</code></pre>
+<p>**實現。**我們可以實現一個抽象數據類型，它是一個記錄的列表，與字典抽象一致。每個記錄都是兩個元素的列表，包含鍵和相關的值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_dict():
+        """Return a functional implementation of a dictionary."""
+        records = []
+        def getitem(key):
+            for k, v in records:
+                if k == key:
+                    return v
+        def setitem(key, value):
+            for item in records:
+                if item[0] == key:
+                    item[1] = value
+                    return
+            records.append([key, value])
+        def dispatch(message, key=None, value=None):
+            if message == 'getitem':
+                return getitem(key)
+            elif message == 'setitem':
+                setitem(key, value)
+            elif message == 'keys':
+                return tuple(k for k, _ in records)
+            elif message == 'values':
+                return tuple(v for _, v in records)
+        return dispatch
+</code></pre>
+<p>同樣，我們使用了傳遞方法的消息來組織我們的實現。我們已經支持了四種消息：<code>getitem</code>、<code>setitem</code>、<code>keys</code>和<code>values</code>。要查找某個鍵的值，我們可以迭代這些記錄來尋找一個匹配的鍵。要插入某個鍵的值，我們可以迭代整個記錄來觀察是否已經存在帶有這個鍵的記錄。如果沒有，我們會構造一條新的記錄。如果已經有了帶有這個鍵的記錄，我們將這個記錄的值設為新的值。</p>
+<p>我們現在可以使用我們的實現來儲存和獲取值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; d = make_dict()
+&gt;&gt;&gt; d('setitem', 3, 9)
+&gt;&gt;&gt; d('setitem', 4, 16)
+&gt;&gt;&gt; d('getitem', 3)
+9
+&gt;&gt;&gt; d('getitem', 4)
+16
+&gt;&gt;&gt; d('keys')
+(3, 4)
+&gt;&gt;&gt; d('values')
+(9, 16)
+</code></pre>
+<p>這個字典實現並不為快速的記錄檢索而優化，因為每個響應<code>getitem</code>消息都必須迭代整個<code>records</code>列表。內建的字典類型更加高效。</p>
+<h2 id="246-示例傳播約束"><a class="header" href="#246-示例傳播約束">2.4.6 示例：傳播約束</a></h2>
+<p>可變數據允許我們模擬帶有變化的系統，也允許我們構建新的抽象類型。在這個延伸的實例中，我們組合了非局部賦值、列表和字典來構建一個基於約束的系統，支持多個方向上的計算。將程序表達為約束是一種聲明式編程，其中程序員聲明需要求解的問題結構，但是抽象了問題解決方案如何計算的細節。</p>
+<p>計算機程序通常組織為單方向的計算，它在預先設定的參數上執行操作，來產生合理的輸出。另一方面，我們通常希望根據數量上的關係對系統建模。例如，我們之前考慮過理想氣體定律，它通過波爾茲曼常數<code>k</code>關聯了理想氣體的氣壓<code>p</code>，體積<code>v</code>，數量<code>n</code>以及溫度<code>t</code>。</p>
+<pre><code>p * v = n * k * t
+</code></pre>
+<p>這樣一個方程並不是單方向的。給定任何四個數量，我們可以使用這個方程來計算第五個。但將這個方程翻譯為某種傳統的計算機語言會強迫我們選擇一個數量，根據其餘四個計算出來。所以計算氣壓的函數應該不能用於計算溫度，即使二者的計算通過相同的方程完成。</p>
+<p>這一節中，我們從零開始設計線性計算的通用模型。我們定義了數量之間的基本約束，例如<code>adder(a, b, c)</code>會嚴格保證數學關係<code>a + b = c</code>。</p>
+<p>我們也定義了組合的手段，使基本約束可以被組合來表達更復雜的關係。這樣，我們的程序就像一種編程語言。我們通過構造網絡來組合約束，其中約束由連接器連接。連接器是一種對象，它“持有”一個值，並且可能會參與一個或多個約束。</p>
+<p>例如，我們知道華氏和攝氏溫度的關係是：</p>
+<pre><code>9 * c = 5 * (f - 32)
+</code></pre>
+<p>這個等式是<code>c</code>和<code>f</code>之間的複雜約束。這種約束可以看做包含<code>adder</code>、<code>multiplier</code>和<code>contant</code>約束的網絡。</p>
+<p><img src="img/constraints.png" alt="" /></p>
+<p>這張圖中，我們可以看到，左邊是一個帶有三個終端的乘法器盒子，標記為<code>a</code>，<code>b</code>和<code>c</code>。它們將乘法器連接到網絡剩餘的部分：終端<code>a</code>鏈接到了連接器<code>celsius</code>上，它持有攝氏溫度。終端<code>b</code>鏈接到了連接器<code>w</code>上，<code>w</code>也鏈接到持有<code>9</code>的盒子上。終端<code>c</code>，被乘法器盒子約束為<code>a</code>和<code>b</code>的乘積，鏈接到另一個乘法器盒子上，它的<code>b</code>鏈接到常數<code>5</code>上，以及它的<code>a</code>連接到了求和約束的一項上。</p>
+<p>這個網絡上的計算會如下進行：當連接器被提供一個值時（被用戶或被鏈接到它的約束器），它會喚醒所有相關的約束（除了剛剛喚醒的約束）來通知它們它得到了一個值。每個喚醒的約束之後會調查它的連接器，來看看是否有足夠的信息來為連接器求出一個值。如果可以，盒子會設置這個連接器，連接器之後會喚醒所有相關的約束，以此類推。例如，在攝氏溫度和華氏溫度的轉換中，<code>w</code>、<code>x</code>和<code>y</code>會被常量盒子<code>9</code>、<code>5</code>和<code>32</code>立即設置。連接器會喚醒乘法器和加法器，它們判斷出沒有足夠的信息用於處理。如果用戶（或者網絡的其它部分）將<code>celsis</code>連接器設置為某個值（比如<code>25</code>），最左邊的乘法器會被喚醒，之後它會將<code>u</code>設置為<code>25 * 9 = 225</code>。之後<code>u</code>會喚醒第二個乘法器，它會將<code>v</code>設置為<code>45</code>，之後<code>v</code>會喚醒加法器，它將<code>fahrenheit</code>連接器設置為<code>77</code>。</p>
+<p>**使用約束系統。**為了使用約束系統來計算出上面所描述的溫度計算，我們首先創建了兩個具名連接器，<code>celsius</code>和<code>fahrenheit</code>，通過調用<code>make_connector</code>構造器。</p>
+<pre><code class="language-py">&gt;&gt;&gt; celsius = make_connector('Celsius')
+&gt;&gt;&gt; fahrenheit = make_connector('Fahrenheit')
+</code></pre>
+<p>之後，我們將這些連接器鏈接到網絡中，這個網絡反映了上面的圖示。函數<code>make_converter</code>組裝了網絡中不同的連接器和約束：</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_converter(c, f):
+        """Connect c to f with constraints to convert from Celsius to Fahrenheit."""
+        u, v, w, x, y = [make_connector() for _ in range(5)]
+        multiplier(c, w, u)
+        multiplier(v, x, u)
+        adder(v, y, f)
+        constant(w, 9)
+        constant(x, 5)
+        constant(y, 32)
+&gt;&gt;&gt; make_converter(celsius, fahrenheit)
+</code></pre>
+<p>我們會使用消息傳遞系統來協調約束和連接器。我們不會使用函數來響應消息，而是使用字典。用於分發的字典擁有字符串類型的鍵，代表它接受的消息。這些鍵關聯的值是這些消息的響應。</p>
+<p>約束是不帶有局部狀態的字典。它們對消息的響應是非純函數，這些函數會改變所約束的連接器。</p>
+<p>連接器是一個字典，持有當前值並響應操作該值的消息。約束不會直接改變連接器的值，而是會通過發送消息來改變，於是連接器可以提醒其他約束來響應變化。這樣，連接器代表了一個數值，同時封裝了連接器的行為。</p>
+<p>我們可以發送給連接器的一種消息是設置它的值。這裡，我們（<code>'user'</code>）將<code>celsius</code>的值設置為<code>25</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; celsius['set_val']('user', 25)
+Celsius = 25
+Fahrenheit = 77.0
+</code></pre>
+<p>不僅僅是<code>celsius</code>的值變成了<code>25</code>，它的值也在網絡上傳播，於是<code>fahrenheit</code>的值也發生變化。這些變化打印了出來，因為我們在構造這兩個連接器的時候命名了它們。</p>
+<p>現在我們可以試著將<code>fahrenheit</code>設置為新的值，比如<code>212</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; fahrenheit['set_val']('user', 212)
+Contradiction detected: 77.0 vs 212
+</code></pre>
+<p>連接器報告說，它察覺到了一個矛盾：它的值是<code>77.0</code>，但是有人嘗試將其設置為<code>212</code>。如果我們真的想以新的值複用這個網絡，我們可以讓<code>celsius</code>忘掉舊的值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; celsius['forget']('user')
+Celsius is forgotten
+Fahrenheit is forgotten
+</code></pre>
+<p>連接器<code>celsius</code>發現了<code>user</code>，一開始設置了它的值，現在又想撤銷這個值，所以<code>celsius</code>同意丟掉這個值，並且通知了網絡的其餘部分。這個消息最終傳播給<code>fahrenheit</code>，它現在發現沒有理由繼續相信自己的值為<code>77</code>。於是，它也丟掉了它的值。</p>
+<p>現在<code>fahrenheit</code>沒有值了，我們就可以將其設置為<code>212</code>：</p>
+<pre><code class="language-py">&gt;&gt;&gt; fahrenheit['set_val']('user', 212)
+Fahrenheit = 212
+Celsius = 100.0
+</code></pre>
+<p>這個新值在網絡上傳播，並強迫<code>celsius</code>持有值<code>100</code>。我們已經使用了非常相似的網絡，提供<code>fahrenheit</code>來計算<code>celsius</code>，以及提供<code>celsius</code>來計算<code>fahrenheit</code>。這個無方向的計算就是基於約束的網絡的特徵。</p>
+<p>**實現約束系統。**像我們看到的那樣，連接器是字典，將消息名稱映射為函數和數據值。我們將要實現響應下列消息的連接器：</p>
+<ul>
+<li><code>connector['set_val'](source, value)</code> 表示<code>source</code>請求連接器將當前值設置為該值。</li>
+<li><code>connector['has_val']()</code> 返回連接器是否已經有了一個值。</li>
+<li><code>connector['val']</code> 是連接器的當前值。</li>
+<li><code>connector['forget'](source)</code> 告訴連接器，<code>source</code>請求它忘掉當前值。</li>
+<li><code>connector['connect'](source)</code> 告訴連接器參與新的約束<code>source</code>。</li>
+</ul>
+<p>約束也是字典，接受來自連接器的以下兩種消息：</p>
+<ul>
+<li><code>constraint['new_val']()</code> 表示連接到約束的連接器有了新的值。</li>
+<li><code>constraint['forget']()</code> 表示連接到約束的連接器需要忘掉它的值。</li>
+</ul>
+<p>當約束收到這些消息時，它們適當地將它們傳播給其它連接器。</p>
+<p><code>adder</code>函數在兩個連接器上構造了加法器約束，其中前兩個連接器必須加到第三個上：<code>a + b = c</code>。為了支持多方向的約束傳播，加法器必須也規定從<code>c</code>中減去<code>a</code>會得到<code>b</code>，或者從<code>c</code>中減去<code>b</code>會得到<code>a</code>。</p>
+<pre><code class="language-py">&gt;&gt;&gt; from operator import add, sub
+&gt;&gt;&gt; def adder(a, b, c):
+        """The constraint that a + b = c."""
+        return make_ternary_constraint(a, b, c, add, sub, sub)
+</code></pre>
+<p>我們希望實現一個通用的三元（三個方向）約束，它使用三個連接器和三個函數來創建約束，接受<code>new_val</code>和<code>forget</code>消息。消息的響應是局部函數，它放在叫做<code>constraint</code>的字典中。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_ternary_constraint(a, b, c, ab, ca, cb):
+        """The constraint that ab(a,b)=c and ca(c,a)=b and cb(c,b) = a."""
+        def new_value():
+            av, bv, cv = [connector['has_val']() for connector in (a, b, c)]
+            if av and bv:
+                c['set_val'](constraint, ab(a['val'], b['val']))
+            elif av and cv:
+                b['set_val'](constraint, ca(c['val'], a['val']))
+            elif bv and cv:
+                a['set_val'](constraint, cb(c['val'], b['val']))
+        def forget_value():
+            for connector in (a, b, c):
+                connector['forget'](constraint)
+        constraint = {'new_val': new_value, 'forget': forget_value}
+        for connector in (a, b, c):
+            connector['connect'](constraint)
+        return constraint
+</code></pre>
+<p>叫做<code>constraint</code>的字典是個分發字典，也是約束對象自身。它響應兩種約束接收到的消息，也在對連接器的調用中作為<code>source</code>參數傳遞。</p>
+<p>無論約束什麼時候被通知，它的連接器之一擁有了值，約束的局部函數<code>new_value</code>都會被調用。這個函數首先檢查是否<code>a</code>和<code>b</code>都擁有值，如果是這樣，它告訴<code>c</code>將值設為函數<code>ab</code>的返回值，在<code>adder</code>中是<code>add</code>。約束，也就是<code>adder</code>對象，將自身作為<code>source</code>參數傳遞給連接器。如果<code>a</code>和<code>b</code>不同時擁有值，約束會檢查<code>a</code>和<code>c</code>，以此類推。</p>
+<p>如果約束被通知，連接器之一忘掉了它的值，它會請求所有連接器忘掉它們的值（只有由約束設置的值會被真正丟掉）。</p>
+<p><code>multiplier</code>與<code>adder</code>類似：</p>
+<pre><code class="language-py">&gt;&gt;&gt; from operator import mul, truediv
+&gt;&gt;&gt; def multiplier(a, b, c):
+        """The constraint that a * b = c."""
+        return make_ternary_constraint(a, b, c, mul, truediv, truediv)
+</code></pre>
+<p>常量也是約束，但是它不會發送任何消息，因為它只包含一個單一的連接器，在構造的時候會設置它。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def constant(connector, value):
+        """The constraint that connector = value."""
+        constraint = {}
+        connector['set_val'](constraint, value)
+        return constraint
+</code></pre>
+<p>這三個約束足以實現我們的溫度轉換網絡。</p>
+<p>**表示連接器。**連接器表示為包含一個值的字典，但是同時擁有帶有局部狀態的響應函數。連接器必須跟蹤向它提供當前值的<code>informant</code>，以及它所參與的<code>constraints</code>列表。</p>
+<p>構造器<code>make_connector</code>是局部函數，用於設置和忘掉值，它響應來自約束的消息。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def make_connector(name=None):
+        """A connector between constraints."""
+        informant = None
+        constraints = []
+        def set_value(source, value):
+            nonlocal informant
+            val = connector['val']
+            if val is None:
+                informant, connector['val'] = source, value
+                if name is not None:
+                    print(name, '=', value)
+                inform_all_except(source, 'new_val', constraints)
+            else:
+                if val != value:
+                    print('Contradiction detected:', val, 'vs', value)
+        def forget_value(source):
+            nonlocal informant
+            if informant == source:
+                informant, connector['val'] = None, None
+                if name is not None:
+                    print(name, 'is forgotten')
+                inform_all_except(source, 'forget', constraints)
+        connector = {'val': None,
+                     'set_val': set_value,
+                     'forget': forget_value,
+                     'has_val': lambda: connector['val'] is not None,
+                     'connect': lambda source: constraints.append(source)}
+        return connector
+</code></pre>
+<p>同時，連接器是一個分發字典，用於分發五個消息，約束使用它們來和連接器通信。前四個響應都是函數，最後一個響應就是值本身。</p>
+<p>局部函數<code>set_value</code>在請求設置連接器的值時被調用。如果連接器當前並沒有值，它會設置該值並將<code>informant</code>記為請求設置該值的<code>source</code>約束。之後連接器會提醒所有參與的約束，除了請求設置該值的約束。這通過使用下列迭代函數來完成。</p>
+<pre><code class="language-py">&gt;&gt;&gt; def inform_all_except(source, message, constraints):
+        """Inform all constraints of the message, except source."""
+        for c in constraints:
+            if c != source:
+                c[message]()
+</code></pre>
+<p>如果一個連接器被請求忘掉它的值，它會調用局部函數<code>forget_value</code>，這個函數首先執行檢查，來確保請求來自之前設置該值的同一個約束。如果是的話，連接器通知相關的約束來丟掉當前值。</p>
+<p>對<code>has_val</code>消息的響應表示連接器是否擁有一個值。對<code>connect</code>消息的響應將<code>source</code>約束添加到約束列表中。</p>
+<p>我們設計的約束程序引入了許多出現在面向對象編程的概念。約束和連接器都是抽象，它們通過消息來操作。當連接器的值由消息改變時，消息不僅僅改變了它的值，還對其驗證（檢查來源）並傳播它的影響。實際上，在這一章的後面，我們會使用相似的字符串值的字典結構和函數值來實現面向對象系統。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="2.3.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="2.5.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="2.3.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="2.5.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

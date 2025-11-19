@@ -1,0 +1,402 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>1.2 編程元素 - SICP Python 中文版</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">SICP Python 中文版</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="12-編程元素"><a class="header" href="#12-編程元素">1.2 編程元素</a></h1>
+<blockquote>
+<p>來源：<a href="http://www-inst.eecs.berkeley.edu/~cs61a/sp12/book/functions.html#the-elements-of-programming">1.2   The Elements of Programming</a></p>
+</blockquote>
+<blockquote>
+<p>譯者：<a href="https://github.com/wizardforcel">飛龍</a></p>
+</blockquote>
+<blockquote>
+<p>協議：<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</blockquote>
+<p>編程語言是操作計算機來執行任務的手段，它也在我們組織關於過程的想法中，作為一種框架。程序用於在編程社群的成員之間交流這些想法。所以，程序必須為人類閱讀而編寫，並且僅僅碰巧可以讓機器執行。</p>
+<p>當我們描述一種語言時，我們應該特別注意這種語言的手段，來將簡單的想法組合為更復雜的想法。每個強大的語言都擁有用於完成下列任務的機制：</p>
+<ul>
+<li>基本的表達式和語句，它們由語言提供，表示最簡單的構建代碼塊。</li>
+<li>組合的手段，複雜的元素由簡單的元素通過它來構建，以及</li>
+<li>抽象的手段，複雜的元素可以通過它來命名，以及作為整體來操作。</li>
+</ul>
+<p>在編程中，我們處理兩種元素：函數和數據。（不久之後我們就會探索它們並不是真的非常不同。）不正式地說，數據是我們想要操作的東西，函數描述了操作數據的規則。所以，任何強大的編程語言都應該能描述基本數據和基本函數，並且應該擁有組合和抽象二者的方式。</p>
+<h2 id="121-表達式"><a class="header" href="#121-表達式">1.2.1 表達式</a></h2>
+<p>在實驗 Python 解釋器之後，我們現在必須重新開始，按照順序一步步地探索 Python 語言。如果示例看上去很簡單，要有耐心 -- 更刺激的東西還在後面。</p>
+<p>我們以基本表達式作為開始。一種基本表達式就是數值。更精確地說，是你鍵入的，由 10 進制數字表示的數值組成的表達式。</p>
+<pre><code class="language-py">&gt;&gt;&gt; 42
+42
+</code></pre>
+<p>表達式表示的數值也許會和算數運算符組合，來形成複合表達式，解釋器會求出它：</p>
+<pre><code class="language-py">&gt;&gt;&gt; -1 - -1
+0
+&gt;&gt;&gt; 1/2 + 1/4 + 1/8 + 1/16 + 1/32 + 1/64 + 1/128
+0.9921875
+</code></pre>
+<p>這些算術表達式使用了中綴符號，其中運算符（例如<code>+</code>、<code>-</code>、<code>*</code>、<code>/</code>）出現在操作數（數值）中間。Python包含許多方法來形成複合表達式。我們不會嘗試立即將它們列舉出來，而是在進行中介紹新的表達式形式，以及它們支持的語言特性。</p>
+<h2 id="122-調用表達式"><a class="header" href="#122-調用表達式">1.2.2 調用表達式</a></h2>
+<p>最重要的複合表達式就是調用表達式，它在一些參數上調用函數。回憶代數中，函數的數學概念是一些輸入值到輸出值的映射。例如，<code>max</code>函數將它的輸入映射到單個輸出，輸出是輸入中的最大值。Python 中的函數不僅僅是輸入輸出的映射，它表述了計算過程。但是，Python 表示函數的方式和數學中相同。</p>
+<pre><code class="language-py">&gt;&gt;&gt; max(7.5, 9.5)
+9.5
+</code></pre>
+<p>調用表達式擁有子表達式：運算符在圓括號之前，圓括號包含逗號分隔的操作數。運算符必須是個函數，操作數可以是任何值。這裡它們都是數值。當求解這個調用表達式時，我們說<code>max</code>函數以參數 7.5 和 9.5 調用，並且返回 9.5。</p>
+<p>調用表達式中的參數的順序極其重要。例如，函數<code>pow</code>計算第一個參數的第二個參數次方。</p>
+<pre><code class="language-py">&gt;&gt;&gt; pow(100, 2)
+10000
+&gt;&gt;&gt; pow(2, 100)
+1267650600228229401496703205376
+</code></pre>
+<p>函數符號比中綴符號的數學慣例有很多優點。首先，函數可以接受任何數量的參數：</p>
+<pre><code class="language-py">&gt;&gt;&gt; max(1, -2, 3, -4)
+3
+</code></pre>
+<p>不會產生任何歧義，因為函數的名稱永遠在參數前面。</p>
+<p>其次，函數符號可以以直接的方式擴展為嵌套表達式，其中元素本身是複合表達式。在嵌套的調用表達式中，不像嵌套的中綴表達式，嵌套結構在圓括號中非常明顯。</p>
+<pre><code class="language-py">&gt;&gt;&gt; max(min(1, -2), min(pow(3, 5), -4))
+-2
+</code></pre>
+<p>（理論上）這種嵌套沒有任何限制，並且 Python 解釋器可以解釋任何複雜的表達式。然而，人們可能會被多級嵌套搞暈。你作為程序員的一個重要作用就是構造你自己、你的同伴以及其它在未來可能會閱讀你代碼的人可以解釋的表達式。</p>
+<p>最後，數學符號在形式上多種多樣：星號表示乘法，上標表示乘方，橫槓表示除法，屋頂和側壁表示開方。這些符號中一些非常難以打出來。但是，所有這些複雜事物可以通過調用表達式的符號來統一。雖然 Python 通過中綴符號（比如<code>+</code>和<code>-</code>）支持常見的數學運算符，任何運算符都可以表示為帶有名字的函數。</p>
+<h2 id="123-導入庫函數"><a class="header" href="#123-導入庫函數">1.2.3 導入庫函數</a></h2>
+<p>Python 定義了大量的函數，包括上一節提到的運算符函數，但是通常不能使用它們的名字，這樣做是為了避免混亂。反之，它將已知的函數和其它東西組織在模塊中，這些模塊組成了 Python 庫。需要導入它們來使用這些元素。例如，<code>math</code>模塊提供了大量的常用數學函數：</p>
+<pre><code class="language-py">&gt;&gt;&gt; from math import sqrt, exp
+&gt;&gt;&gt; sqrt(256)
+16.0
+&gt;&gt;&gt; exp(1)
+2.718281828459045
+</code></pre>
+<p><code>operator</code>模塊提供了中綴運算符對應的函數：</p>
+<pre><code class="language-py">&gt;&gt;&gt; from operator import add, sub, mul
+&gt;&gt;&gt; add(14, 28)
+42
+&gt;&gt;&gt; sub(100, mul(7, add(8, 4)))
+16
+</code></pre>
+<p><code>import</code>語句標明瞭模塊名稱（例如<code>operator</code>或<code>math</code>），之後列出被導入模塊的具名屬性（例如<code>sqrt</code>和<code>exp</code>）。</p>
+<p><a href="http://docs.python.org/py3k/library/index.html">Python 3 庫文檔</a>列出了定義在每個模塊中的函數，例如<a href="http://docs.python.org/py3k/library/math.html">數學模塊</a>。然而，這個文檔為了解整個語言的開發者編寫。到現在為止，你可能發現使用函數做實驗會比閱讀文檔告訴你更多它的行為。當你更熟悉 Python 語言和詞彙時，這個文檔就變成了一份有價值的參考來源。</p>
+<h2 id="124-名稱和環境"><a class="header" href="#124-名稱和環境">1.2.4 名稱和環境</a></h2>
+<p>編程語言的要素之一是它提供的手段，用於使用名稱來引用計算對象。如果一個值被給予了名稱，我們就說這個名稱綁定到了值上面。</p>
+<p>在 Python 中，我們可以使用賦值語句來建立新的綁定，它包含<code>=</code>左邊的名稱和右邊的值。</p>
+<pre><code class="language-py">&gt;&gt;&gt; radius = 10
+&gt;&gt;&gt; radius
+10
+&gt;&gt;&gt; 2 * radius
+20
+</code></pre>
+<p>名稱也可以通過<code>import</code>語句綁定：</p>
+<pre><code class="language-py">&gt;&gt;&gt; from math import pi
+&gt;&gt;&gt; pi * 71 / 223
+1.0002380197528042
+</code></pre>
+<p>我們也可以在一個語句中將多個值賦給多個名稱，其中名稱和表達式由逗號分隔：</p>
+<pre><code class="language-py">&gt;&gt;&gt; area, circumference = pi * radius * radius, 2 * pi * radius
+&gt;&gt;&gt; area
+314.1592653589793
+&gt;&gt;&gt; circumference
+62.83185307179586
+</code></pre>
+<p><code>=</code>符號在 Python（以及許多其它語言）中叫做賦值運算符。賦值是 Python 中的最簡單的抽象手段，因為它使我們可以使用最簡單的名稱來引用複合操作的結果，例如上面計算的<code>area</code>。這樣，複雜的程序可以由複雜性遞增的計算對象一步一步構建，</p>
+<p>將名稱綁定到值上，以及隨後通過名稱來檢索這些值的可能，意味著解釋器必須維護某種內存來跟蹤這些名稱和值的綁定。這些內存叫做環境。</p>
+<p>名稱也可以綁定到函數。例如，名稱<code>max</code>綁定到了我們曾經用過的<code>max</code>函數上。函數不像數值，不易於渲染成文本，所以 Python 使用識別描述來代替，當我們打印函數時：</p>
+<pre><code class="language-py">&gt;&gt;&gt; max
+&lt;built-in function max&gt;
+</code></pre>
+<p>我們可以使用賦值運算符來給現有函數起新的名字：</p>
+<pre><code class="language-py">&gt;&gt;&gt; f = max
+&gt;&gt;&gt; f
+&lt;built-in function max&gt;
+&gt;&gt;&gt; f(3, 4)
+4
+</code></pre>
+<p>成功的賦值語句可以將名稱綁定到新的值：</p>
+<pre><code class="language-py">&gt;&gt;&gt; f = 2
+&gt;&gt;&gt; f
+2
+</code></pre>
+<p>在 Python 中，通過賦值綁定的名稱通常叫做變量名稱，因為它們在執行程序期間可以綁定到許多不同的值上面。</p>
+<h2 id="125-嵌套表達式的求解"><a class="header" href="#125-嵌套表達式的求解">1.2.5 嵌套表達式的求解</a></h2>
+<p>我們這章的目標之一是隔離程序化思考相關的問題。作為一個例子，考慮嵌套表達式的求解，解釋器自己會遵循一個過程：</p>
+<p>為了求出調用表達式，Python 會執行下列事情：</p>
+<ul>
+<li>求出運算符和操作數子表達式，之後</li>
+<li>在值為操作數子表達式的參數上調用值為運算符子表達式的函數。</li>
+</ul>
+<p>這個簡單的過程大體上展示了一些過程上的重點。第一步表明為了完成調用表達式的求值過程，我們首先必須求出其它表達式。所以，求值過程本質上是遞歸的，也就是說，它會調用其自身作為步驟之一。</p>
+<p>例如，求出</p>
+<pre><code class="language-py">&gt;&gt;&gt; mul(add(2, mul(4, 6)), add(3, 5))
+208
+</code></pre>
+<p>需要應用四次求值過程。如果我們將每個需要求解的表達式抽出來，我們可以可視化這一過程的層次結構：</p>
+<p><img src="img/expression_tree.png" alt="" /></p>
+<p>這個示例叫做表達式樹。在計算機科學中，樹從頂端向下生長。每一點上的對象叫做節點。這裡它們是表達式和它們的值。</p>
+<p>求出根節點，也就是整個表達式，需要首先求出枝幹節點，也就是子表達式。葉子節點（也就是沒有子節點的節點）的表達式表示函數或數值。內部節點分為兩部分：表示我們想要應用的求值規則的調用表達式，以及表達式的結果。觀察這棵樹中的求值，我們可以想象操作數的值向上流動，從葉子節點開始，在更高的層上融合。</p>
+<p>接下來，觀察第一步的重複應用，這會將我們帶到需要求值的地方，並不是調用表達式，而是基本表達式，例如數字（比如<code>2</code>），以及名稱（比如<code>add</code>），我們需要規定下列事物來謹慎對待基本的東西：</p>
+<ul>
+<li>數字求值為它標明的數值，</li>
+<li>名稱求值為當前環境中這個名稱所關聯的值</li>
+</ul>
+<p>要注意環境的關鍵作用是決定表達式中符號的含義。Python 中，在不指定任何環境信息，來提供名稱<code>x</code>（以及名稱<code>add</code>）的含義的情況下，談到這樣一個表達式的值沒有意義：</p>
+<pre><code class="language-py">&gt;&gt;&gt; add(x, 1)
+</code></pre>
+<p>環境提供了求值所發生的上下文，它在我們理解程序執行中起到重要作用。</p>
+<p>這個求值過程並不符合所有 Python 代碼的求解，僅僅是調用表達式、數字和名稱。例如，它並不能處理賦值語句。</p>
+<pre><code class="language-py">&gt;&gt;&gt; x = 3
+</code></pre>
+<p>的執行並不返回任何值，也不求解任何參數上的函數，因為賦值的目的是將一個名稱綁定到一個值上。通常，語句不會被求值，而是被執行，它們不產生值，但是會改變一些東西。每種語句或表達式都有自己的求值或執行過程，我們會在涉及時逐步介紹。</p>
+<p>注：當我們說“數字求值為數值”的時候，我們的實際意思是 Python 解釋器將數字求解為數值。Python 的解釋器使編程語言具有了這個意義。假設解釋器是一個固定的程序，行為總是一致，我們就可以說數字（以及表達式）自己在 Python 程序的上下文中會求解為值。</p>
+<h2 id="126-函數圖解"><a class="header" href="#126-函數圖解">1.2.6 函數圖解</a></h2>
+<p>當我們繼續構建求值的形式模型時，我們會發現解釋器內部狀態的圖解有助於我們跟蹤求值過程的發展。這些圖解的必要部分是函數的表示。</p>
+<p>**純函數：**具有一些輸入（參數）以及返回一些輸出（調用結果）的函數。內建函數</p>
+<pre><code class="language-py">&gt;&gt;&gt; abs(-2)
+2
+</code></pre>
+<p>可以描述為接受輸入併產生輸出的小型機器。</p>
+<p><img src="img/function_abs.png" alt="" /></p>
+<p><code>abs</code>是純函數。純函數具有一個特性，調用它們時除了返回一個值之外沒有其它效果。</p>
+<p>**非純函數：**除了返回一個值之外，調用非純函數會產生副作用，這會改變解釋器或計算機的一些狀態。一個普遍的副作用就是在返回值之外生成額外的輸出，例如使用<code>print</code>函數：</p>
+<pre><code class="language-py">&gt;&gt;&gt; print(-2)
+-2
+&gt;&gt;&gt; print(1, 2, 3)
+1 2 3
+</code></pre>
+<p>雖然這些例子中的<code>print</code>和<code>abs</code>看起來很像，但它們本質上以不同方式工作。<code>print</code>的返回值永遠是<code>None</code>，它是一個 Python 特殊值，表示沒有任何東西。Python 交互式解釋器並不會自動打印<code>None</code>值。這裡，<code>print</code>自己打印了輸出，作為調用中的副作用。</p>
+<p><img src="img/function_print.png" alt="" /></p>
+<p>調用<code>print</code>的嵌套表達式會凸顯出它的非純特性：</p>
+<pre><code class="language-py">&gt;&gt;&gt; print(print(1), print(2))
+1
+2
+None None
+</code></pre>
+<p>如果你發現自己不能預料到這個輸出，畫出表達式樹來弄清為什麼這個表達式的求值會產生奇怪的輸出。</p>
+<p>要當心<code>print</code>！它的返回值為<code>None</code>，意味著它不應該在賦值語句中用作表達式：</p>
+<pre><code class="language-py">&gt;&gt;&gt; two = print(2)
+2
+&gt;&gt;&gt; print(two)
+None
+</code></pre>
+<p>**簽名：**不同函數具有不同的允許接受的參數數量。為了跟蹤這些必備條件，我們需要以一種展示函數名稱和參數名稱的方式，畫出每個函數。<code>abs</code>函數值接受一個叫作<code>number</code>的參數，向它提供更多或更少的參數會產生錯誤。<code>print</code>函數可以接受任意數量的參數，所以它渲染為<code>print(...)</code>。函數的可接受參數的描述叫做函數的簽名。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="1.1.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="1.3.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="1.1.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="1.3.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
