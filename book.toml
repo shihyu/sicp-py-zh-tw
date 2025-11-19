@@ -1,0 +1,9 @@
+[book]
+title = "SICP Python 中文版"
+authors = ["譯者"]
+language = "zh-CN"
+
+[build]
+build-dir = "book"
+
+[output.html]
